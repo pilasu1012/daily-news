@@ -303,6 +303,341 @@ body {
   .legend { margin: 8px; padding: 10px 12px; }
 }
 </style>
+<style>
+/* ===== TTS 控件面板 (顶部) ===== */
+.tts-panel {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid #e5e7eb;
+  padding: 10px 16px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 12px;
+  color: #374151;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 0 -16px 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+.tts-panel-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.tts-panel-label {
+  color: #6b7280;
+  font-weight: 500;
+  margin-right: 2px;
+}
+.tts-panel-btn {
+  border: 1px solid #d1d5db;
+  background: #fff;
+  color: #374151;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: all 0.15s;
+  user-select: none;
+}
+.tts-panel-btn:hover { border-color: #9ca3af; }
+.tts-panel-btn.active {
+  background: #3b82f6;
+  border-color: #3b82f6;
+  color: #fff;
+}
+@media (max-width: 640px) {
+  .tts-panel { font-size: 11px; padding: 8px 10px; gap: 8px; }
+  .tts-panel-btn { padding: 2px 6px; font-size: 11px; }
+}
+
+/* ===== TTS 声音图标 ===== */
+.tts-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  padding: 0 2px;
+  vertical-align: middle;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  transition: opacity 0.2s, transform 0.1s;
+}
+.tts-icon:active { transform: scale(0.85); }
+.tts-icon.playing {
+  animation: tts-pulse 0.8s ease-in-out infinite;
+}
+@keyframes tts-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+}
+.en-text .tts-sentence {
+  float: right;
+  font-size: 16px;
+  margin: 2px 0 0 4px;
+  opacity: 0.3;
+  transition: opacity 0.2s;
+}
+.en-text:hover .tts-sentence { opacity: 0.7; }
+.tts-sentence.playing { opacity: 1; color: #3b82f6; }
+.kw-en .tts-kw {
+  margin-left: 6px;
+  font-size: 13px;
+  opacity: 0.4;
+}
+.kw-en:hover .tts-kw { opacity: 0.8; }
+.tts-kw.playing { opacity: 1; color: #3b82f6; }
+.tts-highlight {
+  background: rgba(59, 130, 246, 0.15) !important;
+  border-radius: 3px;
+}
+</style>
+<style>
+/* ===== 用户进度跟踪 ===== */
+.news-card { position: relative; }
+.kw-card { position: relative; cursor: pointer; }
+
+/* 进度条 */
+.progress-bar {
+  background: var(--card-bg, #fff);
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--text-secondary, #64748b);
+  border-bottom: 1px solid var(--border, #e2e8f0);
+}
+.progress-track {
+  flex: 1;
+  height: 6px;
+  background: #e5e7eb;
+  border-radius: 3px;
+  overflow: hidden;
+  max-width: 200px;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #3b82f6, #2563eb);
+  border-radius: 3px;
+  transition: width 0.4s ease;
+  width: 0%;
+}
+.progress-text {
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--text, #1e293b);
+}
+
+/* 新闻已读按钮 */
+.read-btn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid #cbd5e1;
+  background: rgba(255,255,255,0.9);
+  cursor: pointer;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  padding: 0;
+  line-height: 1;
+  color: #94a3b8;
+  opacity: 0.35;
+  transition: all 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.read-btn:hover {
+  opacity: 0.8;
+  border-color: #3b82f6;
+  color: #3b82f6;
+}
+.read-btn.read {
+  opacity: 1;
+  background: #3b82f6;
+  border-color: #3b82f6;
+  color: #fff;
+}
+.news-card.read {
+  opacity: 0.5;
+}
+
+/* 关键词掌握状态 */
+.kw-card.learning {
+  box-shadow: inset 3px 0 0 #f59e0b;
+}
+.kw-card.mastered {
+  box-shadow: inset 3px 0 0 #16a34a;
+  background: rgba(22, 163, 74, 0.06);
+}
+.kw-card.mastered .kw-en {
+  color: #15803d;
+}
+
+/* 关键词状态按钮 (inline, 跟在 TTS 图标后面, 与新闻 ✓ 同款) */
+.kw-status-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid #cbd5e1;
+  background: transparent;
+  cursor: pointer;
+  font-size: 11px;
+  padding: 0;
+  line-height: 1;
+  color: #94a3b8;
+  opacity: 0.3;
+  margin-left: 16px;
+  vertical-align: middle;
+  transition: all 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.kw-status-btn:hover {
+  opacity: 0.7;
+  border-color: #3b82f6;
+  color: #3b82f6;
+}
+.kw-status-btn.mastered {
+  opacity: 1;
+  background: #3b82f6;
+  border-color: #3b82f6;
+  color: #fff;
+}
+
+/* 统计面板 */
+.stats-btn {
+  position: fixed;
+  bottom: 20px;
+  left: 16px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #1e293b;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+  z-index: 200;
+  transition: transform 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.stats-btn:active { transform: scale(0.88); }
+.stats-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  z-index: 300;
+  display: none;
+}
+.stats-overlay.show { display: block; }
+.stats-panel {
+  position: fixed;
+  bottom: 74px;
+  left: 16px;
+  right: 16px;
+  max-width: 380px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  z-index: 301;
+  padding: 18px;
+  display: none;
+  font-size: 13px;
+  color: #1e293b;
+}
+.stats-panel.show { display: block; }
+.stats-panel h3 {
+  font-size: 16px;
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.stats-close {
+  cursor: pointer;
+  font-size: 18px;
+  color: #94a3b8;
+  background: none;
+  border: none;
+  padding: 0;
+  line-height: 1;
+}
+.stats-close:hover { color: #475569; }
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.stats-item {
+  text-align: center;
+  padding: 12px 8px;
+  background: #f8fafc;
+  border-radius: 10px;
+}
+.stats-num {
+  font-size: 26px;
+  font-weight: 800;
+  color: #1e293b;
+  line-height: 1.2;
+}
+.stats-label {
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 4px;
+}
+.stats-actions {
+  display: flex;
+  gap: 8px;
+}
+.stats-actions button {
+  flex: 1;
+  padding: 9px 4px;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 12px;
+  color: #374151;
+  transition: background 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.stats-actions button:hover { background: #f8fafc; }
+.stats-actions button:active { background: #e2e8f0; }
+.stats-actions button.danger {
+  color: #dc2626;
+  border-color: #fecaca;
+}
+.stats-actions button.danger:hover { background: #fef2f2; }
+
+@media (max-width: 480px) {
+  .progress-bar { font-size: 11px; padding: 6px 10px; gap: 8px; }
+  .progress-track { max-width: 120px; }
+  .stats-panel { padding: 14px; }
+  .stats-num { font-size: 22px; }
+}
+</style>
 </head>
 <body>
 
@@ -1891,6 +2226,615 @@ function toggleTheme() {
     btn.textContent = '⬜ 浅灰';
   } else {
     btn.textContent = '🟩 浅绿';
+  }
+})();
+</script>
+<script>window.__TTS_DATE__ = '2026-11-03'; window.__TTS_MAP__ = {"Spot electricity prices in Tokyo and central Japan rose to their highest in four years, with next-day prices at 36.11 yen and 36.29 yen per kilowatt-hour, and seven of the country's ten major utilities raising household tariffs in November.": "spot_electricity_prices_in_tok_2823e78a46d3.mp3", "nuclear": "nuclear_3dc183cf4b0e.mp3", "crude exports": "crude_exports_f0bc7de23308.mp3", "mobile phone": "mobile_phone_37695f7554f5.mp3", "artificial intelligence": "artificial_intelligence_2dd0692ccbad.mp3", "Rocket Lab": "rocket_lab_009db8b91b87.mp3", "FTA": "fta_0bf667951bb4.mp3", "The 2026 World Internet Conference opened in Wuzhen on November 3 with more than 670 companies and institutions from 54 countries displaying over 1,000 new products, as China's intelligent computing capacity reached 2,592 EFLOPS (Exascale Floating-point Operations Per Second)\u0001 up 146% year on year.": "the_2026_world_internet_confer_ef53a60d25ec.mp3", "semiconductor": "semiconductor_459254a28866.mp3", "South Korean President Lee Jae-myung said the belief that Korean home prices can only rise is a myth whose time has passed, amid mounting household debt and worsening housing affordability.": "south_korean_president_lee_jae_ae26fadc6d74.mp3", "drone": "drone_030e39a1278a.mp3", "civil protection department": "civil_protection_department_b5fc75346c82.mp3", "Hanwha Ocean": "hanwha_ocean_4ffa13ef5954.mp3", "IC": "ic_dc3a6c32f5a8.mp3", "Brazil's finance minister denied that the government is discussing a cap on the benchmark interest rate, after market participants warned that limiting the central bank's room to set the Selic rate could weaken confidence in monetary policy.": "brazil_s_finance_minister_deni_e3bdb143feb9.mp3", "defense": "defense_39bcd1cd5b54.mp3", "human customer service": "human_customer_service_969c9612ddd3.mp3", "Italy's civil protection department issued warnings for five regions along the Adriatic and Ionian coasts as heavy rain, strong wind and local snow hit the south-central part of the country, prompting the mayors of Foggia and Lecce to close schools.": "italy_s_civil_protection_depar_4eaf55d7046d.mp3", "Goldman Sachs raised its end-2026 Brent forecast to 105 dollars a barrel from 90 dollars and its WTI forecast to 94 dollars from 81 dollars, citing persistent supply disruption risk while noting most of the recent rise reflects geopolitical risk premium.": "goldman_sachs_raised_its_end_2_5c8fc12fbbf1.mp3", "The US Treasury lowered its estimate for fourth-quarter federal borrowing to 618 billion dollars, indicating that near-term financing needs are smaller than previously projected.": "the_us_treasury_lowered_its_es_654d48f58ffb.mp3", "BoE": "boe_3fc010120f11.mp3", "Hanwha Ocean launched South Korea's second 3,600-ton submarine, the Seohee, at its Okpo shipyard in Geoje, featuring upgraded combat and sonar systems for long-range multi-target detection and precision strikes.": "hanwha_ocean_launched_south_ko_aa7b8f5be260.mp3", "China's Lijian-2 Y2 carrier rocket placed 18 Qianfan constellation satellites into orbit in a single launch, its first large-scale networking mission for a satellite internet constellation, while work continues on clustered booster recovery technology.": "china_s_lijian_2_y2_carrier_ro_d4a34ee414ab.mp3", "The 37th APEC (Asia-Pacific Economic Cooperation) Meeting of Ministers Responsible for Trade and Foreign Affairs was held by video link on November 3, co-chaired by China's foreign and commerce ministers, with regional trade and connectivity at the centre of the agenda.": "the_37th_apec_asia_pacific_ec_2e6e9a7f21fb.mp3", "The Ministry of Emergency Management (MEM) and other agencies forecast higher risks of snow and freezing disasters in northern China, elevated forest and grassland fire danger in many provinces, and flooding in parts of eastern and central China during November.": "the_ministry_of_emergency_mana_b92a4b1c9c46.mp3", "ACN": "acn_64bf532c0542.mp3", "South Korea's 2027 budget proposal totals about 821 trillion won, with defense spending up 8.2% to more than 70 trillion won for the first time, funding artificial intelligence (AI)\u0001 robotics and drone-based military modernization, including nuclear-powered submarine design work.": "south_korea_s_2027_budget_prop_6e0265e09125.mp3", "AI": "ai_0a40e3c91a3a.mp3", "PMI": "pmi_59e0bd52badd.mp3", "Spain's government announced 30 million euros in aid for victims and families of the October 28 high-speed train crash in Castilla-La Mancha, doubled mandatory passenger insurance payouts and will cut Madrid-Seville high-speed services until a new safety system is in place.": "spain_s_government_announced_3_1dda4a940e96.mp3", "Oracle said it would raise 20 billion dollars through 10 billion dollars of common stock and 10 billion dollars of bonds to fund artificial intelligence infrastructure, sending its shares down as much as 8% during the session.": "oracle_said_it_would_raise_20_997324580039.mp3", "bond": "bond_ecda8ff79338.mp3", "flood": "flood_b61705f85f6a.mp3", "inflation": "inflation_3d3c439478e8.mp3", "SFISF": "sfisf_887ba7f6dfe8.mp3", "sanction": "sanction_a3b9eb00e1f8.mp3", "investment": "investment_254bb13e0996.mp3", "robot": "robot_87b7cb79481f.mp3", "satellite": "satellite_53bb79002a8a.mp3", "central bank": "central_bank_7acee2fd6f15.mp3", "A Reuters poll of analysts projected the Russian ruble would weaken to 87.75 per US dollar over the next 12 months, reflecting persistent sanctions pressure and lower oil revenue.": "a_reuters_poll_of_analysts_pro_a6379d5c26cf.mp3", "The People's Bank of China conducted a 100 billion yuan Securities, Funds and Insurance companies Swap Facility (SFISF) operation with a winning bid rate of 10 basis points, its third such operation aimed at supporting the capital market.": "the_people_s_bank_of_china_con_9be56cc81cc7.mp3", "Russia and Ukraine both reported cyberattacks on their emergency alert apps, with users receiving false warnings about nuclear warhead launches and radiation or chemical threats, while Moscow said its emergency ministry channels were being restored.": "russia_and_ukraine_both_report_fcbada42be32.mp3", "data center": "data_center_0a64f4595057.mp3", "Apollo Global Management": "apollo_global_management_328c73059c09.mp3", "NDRC": "ndrc_f6d9de14ba67.mp3", "SAR": "sar_269bdc1fb1aa.mp3", "trade agreement": "trade_agreement_d225753e9d5c.mp3", "China's National Development and Reform Commission (NDRC) said output of emerging pillar industries is expected to double to more than 10 trillion yuan by the end of the 15th Five-Year Plan period, from nearly 6 trillion yuan last year.": "china_s_national_development_a_7f2951e3e4fe.mp3", "preferential trade agreement": "preferential_trade_agreement_2f0edf4a66e5.mp3", "Ukrainian officials signaled that Kyiv could halt strikes on Russian oil refineries if the United States supplies Patriot air defense systems, as US-brokered talks between Russia and Ukraine were set to resume this month.": "ukrainian_officials_signaled_t_0e3200b57bf1.mp3", "The International Maritime Organization (IMO) said it cannot confirm whether mines have been cleared from the traffic separation scheme in the Strait of Hormuz and still advises ships against transiting the waterway.": "the_international_maritime_org_f875ae99a57b.mp3", "Goldman Sachs": "goldman_sachs_d81a3a023d34.mp3", "benchmark interest rate": "benchmark_interest_rate_f3aed1f8723b.mp3", "The Institute for Supply Management (ISM) said its October manufacturing index expanded more than expected, posting its second-highest reading in more than four years, with output growth the strongest in nearly five years.": "the_institute_for_supply_manag_f7d5467637d2.mp3", "Japan's Ministry of Land, Infrastructure, Transport and Tourism plans uniform certification from December 2026 for L4 and L5 autonomous vehicles without steering wheels or brake pedals, a shift aimed at mass-producing driverless taxis.": "japan_s_ministry_of_land_infr_d51c2723083c.mp3", "innovative drug": "innovative_drug_95ff81a522fe.mp3", "biomanufacturing": "biomanufacturing_4f60ac427abf.mp3", "bomb threat": "bomb_threat_0a6a3b2f483a.mp3", "Iraq's state-run North Oil Company said crude exports through Turkey's Ceyhan port reached 500,000 barrels per day for the first time, restoring a key outlet for northern Iraqi supply.": "iraq_s_state_run_north_oil_com_5f216da55282.mp3", "home price": "home_price_6a42d82f6ce9.mp3", "spot electricity price": "spot_electricity_price_34a0e6ab51d8.mp3", "Canadian Prime Minister Mark Carney said the traditional Canada-US relationship is over and Canada must fundamentally reshape its economy, after Ottawa imposed retaliatory tariffs on close to 60 billion Canadian dollars of US goods, including matching measures on automobiles.": "canadian_prime_minister_mark_c_cc87446bda3e.mp3", "China's integrated circuit (IC) output reached 442.8 billion units in the first three quarters, up 23.3% year on year, while overseas licensing of domestic innovative drugs totaled about 130 billion dollars, close to the whole of last year.": "china_s_integrated_circuit_ic_46dffce55619.mp3", "revenue": "revenue_67362dfbd0df.mp3", "EFLOPS": "eflops_492190979bc6.mp3", "French President Emmanuel Macron called US tariff measures “cruel and unfounded” and urged companies to pause investment in the United States, as several economies moved to reduce their exposure to the US market.": "french_president_emmanuel_macr_275365a03e72.mp3", "import substitution": "import_substitution_65eb50c7bf81.mp3", "China added 88 sites to its Important Agricultural Heritage Systems (IAHS) list, bringing the total to 276 and covering categories such as specialty orchards, dryland farming and vegetable cultivation.": "china_added_88_sites_to_its_im_b53a9e757332.mp3", "The Reserve Bank of Australia (RBA) raised its cash rate by 25 basis points to 4.85%, the highest since late 2008 and its fifth increase this year, citing elevated inflation and higher fuel and commodity prices caused by conflict in the Middle East.": "the_reserve_bank_of_australia_ca84f8df60f0.mp3", "The German and British defense ministers agreed in Berlin to deepen cooperation on artificial intelligence (AI)\u0001 long-range precision strike and space, extending the two countries' Cyber Lighthouse project into AI research, testing and application.": "the_german_and_british_defense_53350edcc909.mp3", "ISM": "ism_ebf2434107dd.mp3", "Yen-denominated bond issuance tied to artificial intelligence financing reached a record 16 billion dollars as the global AI (Artificial Intelligence) investment race spread to Japan, according to market data compiled on November 3.": "yen_denominated_bond_issuance_e9911371df2f.mp3", "RBA": "rba_e61529beccb0.mp3", "Banque de France": "banque_de_france_f461b81021be.mp3", "Marvell Technology": "marvell_technology_244b05dc083d.mp3", "Mexico announced an 18-point national industrial revitalization plan aimed at strengthening domestic industry, energy and food sovereignty and promoting import substitution, as it seeks to reduce dependence on the US market.": "mexico_announced_an_18_point_n_9e52ef29d5f8.mp3", "interest rate": "interest_rate_ba5565cb820c.mp3", "oil refineries": "oil_refineries_ebc960728a2b.mp3", "emergency alert app": "emergency_alert_app_1eb062a25f4c.mp3", "free trade": "free_trade_99b4d0920b38.mp3", "India restarted free trade agreement (FTA) talks with the United Kingdom and said it aims to conclude a deal with the European Union within the year, part of a wider push to diversify export markets away from the United States.": "india_restarted_free_trade_agr_27bdd4a06898.mp3", "MEM": "mem_187fa9dbb728.mp3", "A new Brazilian decree took effect requiring companies to provide human customer service by telephone, website, app and messaging channels, keep at least one electronic channel open around the clock and simplify cancellation procedures.": "a_new_brazilian_decree_took_ef_1bb1a8f464ce.mp3", "Mexico began enforcing a nationwide restriction on mobile phone use in public and private primary and secondary schools on November 3, allowing exceptions only for teaching activities, emergencies and health or accessibility needs.": "mexico_began_enforcing_a_natio_4d46c412306c.mp3", "Indian Prime Minister Narendra Modi said the future of energy security lies in clean energy and warned that continued reliance on fossil fuels could undermine the global economy, noting India met its 50% non-fossil capacity target five years ahead of the Paris Agreement schedule.": "indian_prime_minister_narendra_b881e23cc57f.mp3", "DeepSeek plans to pretrain its next-generation V5 model on Huawei Ascend chips, a step that would mark a substantive breakthrough for domestic computing platforms in core large-model training.": "deepseek_plans_to_pretrain_its_b5bcb39f4895.mp3", "South Korea conducted the fourth test flight of its solid-fuel Mir launch vehicle from an offshore platform near Jeju Island, aiming at a first full orbital demonstration of the domestically developed small-satellite booster.": "south_korea_conducted_the_four_6135504e5f16.mp3", "hacker": "hacker_d6a6bc0db106.mp3", "computing power": "computing_power_7af9be18168a.mp3", "Markets and economists widely expect the Bank of England (BoE) to raise its policy rate by 25 basis points to 4% on Thursday, even as views on the subsequent policy path have become increasingly divided.": "markets_and_economists_widely_acbe8af1c21a.mp3", "IMO": "imo_b6f60f2f331c.mp3", "light crude": "light_crude_044239f6bdcd.mp3", "MQM-170 reconnaissance drone": "mqm_170_reconnaissance_drone_d7de94d2d88e.mp3", "Apple reported fourth-quarter revenue of 114.48 billion dollars, up 12% from a year earlier, with iPhone revenue rising 17% to 57.58 billion dollars, while revenue in Greater China reached 17.54 billion dollars, below market expectations.": "apple_reported_fourth_quarter_dafe23d0c524.mp3", "rocket": "rocket_fdfedc01c66e.mp3", "Apple": "apple_9f6290f4436e.mp3", "L4": "l4_4aa0f8a9fd5a.mp3", "China's computing power electricity demand is expected to grow by more than 100 billion kWh a year during the 15th Five-Year Plan period, reaching about 800 billion kWh by 2030, or roughly 6% of total national power consumption.": "china_s_computing_power_electr_29cbf9d955b3.mp3", "Brazil is experiencing its worst drought in more than 70 years, with nearly 60% of its territory affected, Amazon river levels at record lows and wildfires whose burn area this year is roughly the size of Italy, sending smoke over Sao Paulo and Rio de Janeiro.": "brazil_is_experiencing_its_wor_8bbc70064afa.mp3", "Italy's national cybersecurity agency (ACN) issued an emergency warning after hackers manipulated refrigeration and temperature-control systems at supermarket chains and food cold-chain logistics operators, causing tons of food to spoil across Sicily, Tuscany and Emilia-Romagna.": "italy_s_national_cybersecurity_4e8488b916c5.mp3", "International oil prices fell for a second straight session, with NYMEX December light crude at 94.50 dollars a barrel, down 2.03%, and January Brent at 101.51 dollars, down 3.11%, after Washington and Tehran signaled willingness to pursue diplomacy.": "international_oil_prices_fell_c65d8b74a225.mp3", "export": "export_b2507468f951.mp3", "tariff": "tariff_ba89f06d6958.mp3", "Marvell Technology agreed to acquire optical component maker Lumentum in an all-stock deal valued at about 115 billion dollars, aiming to combine silicon photonics with AI data-center interconnect in one of the largest semiconductor transactions on record.": "marvell_technology_agreed_to_a_a4b4c2b7b5ea.mp3", "A Canadian life sciences delegation began a three-day mission in Mexico City on November 3 to build partnerships in pharmaceuticals and biomanufacturing\u0001 backed by the Trade Commissioner Service and Health Emergency Readiness Canada.": "a_canadian_life_sciences_deleg_101b838a406b.mp3", "drought": "drought_86b1d005a211.mp3", "manufacturing": "manufacturing_8d31d9aa2193.mp3", "Oracle": "oracle_30162ed78b6c.mp3", "submarine": "submarine_a9bdfa76aa6d.mp3", "electricity": "electricity_641b2b00d03f.mp3", "launch vehicle": "launch_vehicle_78895bdb205d.mp3", "L5": "l5_25d6c78aa672.mp3", "The final reading of the eurozone manufacturing purchasing managers' index (PMI) for October came in at 52.7, above the flash estimate of 52.4 but below September's 52.9, pointing to a slower pace of expansion.": "the_final_reading_of_the_euroz_cb85c2a1331a.mp3", "US": "us_7516fd43adaa.mp3", "Mexico and India formally launched negotiations toward a preferential trade agreement covering market access, rules of origin, customs procedures and dispute settlement, with talks spanning autos, chemicals, electronics, pharmaceuticals and critical minerals.": "mexico_and_india_formally_laun_f8c89d16acde.mp3", "carrier rocket": "carrier_rocket_27becab15d72.mp3", "retaliatory tariff": "retaliatory_tariff_d0b58292b715.mp3", "APEC": "apec_8ff098dc29a3.mp3", "import": "import_93473a734441.mp3", "The UK manufacturing PMI rose to 52.8 in October from 51.9 in September, the highest in five months and the twelfth consecutive month of expansion, with output, new orders and selling-price inflation all accelerating.": "the_uk_manufacturing_pmi_rose_dc067bc69d68.mp3", "Iran's Islamic Revolutionary Guard Corps seized two more US MQM-170 reconnaissance drones south of Qeshm Island, Iranian media reported, while an Iranian military spokesman warned that any further US action would meet a broader response.": "iran_s_islamic_revolutionary_g_df42c9d6fe00.mp3", "wildfire": "wildfire_fcb05cf57434.mp3", "Poland, Spain, Bulgaria and Italy reported bomb threats on seven aircraft on November 3, forcing diversions and brief airport closures, and no explosives were found after inspections.": "poland_spain_bulgaria_and_it_30b52c25b423.mp3", "high-speed train crash": "high_speed_train_crash_21ea810ef76f.mp3", "Apollo Global Management posted a third-quarter net loss of 1.72 billion dollars while originating a record 114 billion dollars of loans in the quarter, much of it secured against chips and data centers for AI companies including Anthropic and Nvidia.": "apollo_global_management_poste_61ce45ce8b82.mp3", "IAHS": "iahs_8a4bb5ce5b72.mp3", "clean energy": "clean_energy_1b846a03bed5.mp3", "Ascend": "ascend_17d433097502.mp3", "A Banque de France policy maker said the central bank may have to cut its 0.4% growth forecast for 2026 after the French economy unexpectedly contracted in the third quarter, with updated projections due in December.": "a_banque_de_france_policy_make_002973f701b3.mp3", "ruble": "ruble_eb23fdb6929d.mp3", "A Rocket Lab Electron rocket launched from New Zealand's Mahia Peninsula carried the Japanese QPS-SAR-20 radar satellite into a 575-kilometer orbit for operator iQPS, the tenth Electron mission flown for the company.": "a_rocket_lab_electron_rocket_l_0887d3974a70.mp3"};</script>
+<script>
+// ===== TTS 多音色控件 (本地 MP3, 文件名由 Python 注入) =====
+(function() {
+  var AUDIO_BASE = (window.location.pathname.includes('/archive/') ? '../' : './') + 'tts_speaker/' + window.__TTS_DATE__ + '/';
+  var currentIcon = null;
+  var currentTarget = null;
+  var currentAudio = null;
+  var audioPool = [];
+
+  // 当前设置 (速度通过 audio.playbackRate 实时控制, 不生成多份 MP3)
+  var settings = { accent: 'US', gender: 'female', speed: '1.0' };
+  function prefix() {
+    return settings.accent + '_' + settings.gender;
+  }
+
+  // 文件名由 Python 端生成, 直接查表 (避免 JS MD5 不匹配)
+  // 同一文本在所有 16 个组合下用相同文件名 (MP3 路径只差目录前缀)
+  var TTS_MAP = window.__TTS_MAP__ || {};
+
+  function getAudio() {
+    var a = audioPool.pop();
+    if (!a) {
+      a = new Audio();
+      a.preload = 'none';
+    }
+    return a;
+  }
+  function releaseAudio(a) {
+    a.pause();
+    a.removeAttribute('src');
+    a.load();
+    audioPool.push(a);
+  }
+  function clearHighlight() {
+    if (currentTarget) {
+      currentTarget.classList.remove('tts-highlight');
+      currentTarget = null;
+    }
+    if (currentIcon) {
+      currentIcon.classList.remove('playing');
+      currentIcon = null;
+    }
+  }
+  function stopAll() {
+    if (currentAudio) {
+      currentAudio.pause();
+      currentAudio.currentTime = 0;
+      currentAudio = null;
+    }
+    clearHighlight();
+  }
+
+  function speak(text, icon, target) {
+    if (currentIcon === icon && currentAudio && !currentAudio.paused) {
+      stopAll();
+      return;
+    }
+    stopAll();
+    if (!text) { console.warn('[TTS] No text'); return; }
+
+    var filename = TTS_MAP[text];
+    if (!filename) {
+      console.warn('[TTS] Text not in map:', text.substring(0, 50));
+      return;
+    }
+    var audioFile = prefix() + '/' + filename;
+
+    var audio = getAudio();
+    audio.src = AUDIO_BASE + audioFile;
+    audio.playbackRate = parseFloat(settings.speed);  // 速度实时控制, 不预生成多份
+    currentAudio = audio;
+
+    audio.onplay = function() {
+      if (icon) { icon.classList.add('playing'); currentIcon = icon; }
+      if (target) { target.classList.add('tts-highlight'); currentTarget = target; }
+    };
+    audio.onended = function() {
+      clearHighlight();
+      currentAudio = null;
+      releaseAudio(audio);
+    };
+    audio.onerror = function() {
+      console.error('[TTS] Audio load error:', audioFile);
+      clearHighlight();
+      currentAudio = null;
+      releaseAudio(audio);
+      if (icon) {
+        icon.textContent = '\u{274C}';
+        setTimeout(function() { icon.textContent = '\u{1F50A}'; }, 1500);
+      }
+    };
+
+    audio.play().catch(function(err) {
+      console.error('[TTS] Play failed:', err);
+      clearHighlight();
+      currentAudio = null;
+      releaseAudio(audio);
+    });
+  }
+
+  function normalizeText(text) {
+    return text.replace(/~([$]?[0-9])/g, 'about $1');
+  }
+
+  function makeIcon(cls) {
+    var icon = document.createElement('span');
+    icon.className = 'tts-icon ' + cls;
+    icon.textContent = '\u{1F50A}';
+    icon.title = '\u70B9\u51FB\u6717\u8BFB';
+    return icon;
+  }
+
+  function initTTS() {
+    document.querySelectorAll('.en-text').forEach(function(el) {
+      var text = el.textContent.trim();
+      text = normalizeText(text);
+      el.setAttribute('data-text', text);
+      var icon = makeIcon('tts-sentence');
+      icon.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        speak(el.getAttribute('data-text'), icon, el);
+      });
+      el.appendChild(icon);
+    });
+    document.querySelectorAll('.kw-en').forEach(function(el) {
+      var text = el.textContent.trim();
+      text = normalizeText(text);
+      el.setAttribute('data-text', text);
+      var icon = makeIcon('tts-kw');
+      icon.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        speak(el.getAttribute('data-text'), icon, el);
+      });
+      el.appendChild(icon);
+    });
+  }
+
+  // ===== 日期导航 =====
+  function buildDateNav() {
+    var dateNav = document.createElement('div');
+    dateNav.className = 'tts-panel-group';
+
+    var todayBtn = document.createElement('button');
+    todayBtn.className = 'tts-panel-btn';
+    todayBtn.textContent = '\uD83D\uDCC5 Today';
+    dateNav.appendChild(todayBtn);
+
+    var dateSelect = document.createElement('select');
+    dateSelect.className = 'tts-date-select';
+    dateSelect.style.marginLeft = '8px';
+    dateSelect.style.padding = '4px 8px';
+    dateSelect.style.borderRadius = '4px';
+    dateSelect.style.border = '1px solid #ccc';
+    dateSelect.style.fontSize = '12px';
+
+    var today = new Date().toISOString().slice(0, 10);
+    var currentDate = window.__TTS_DATE__ || today;
+
+    function getDateUrl(d) {
+      if (d === currentDate) {
+        return 'index.html';
+      }
+      return 'archive/' + d + '.html';
+    }
+
+    todayBtn.onclick = function() { window.location.href = 'index.html'; };
+
+    fetch('dates.json').then(function(res) {
+      if (!res.ok) throw new Error();
+      return res.json();
+    }).then(function(data) {
+      var dates = data.dates || [];
+      dates.sort(function(a, b) { return new Date(b) - new Date(a); });
+      dates.forEach(function(d) {
+        var opt = document.createElement('option');
+        opt.value = d;
+        opt.textContent = d;
+        opt.selected = (d === currentDate);
+        dateSelect.appendChild(opt);
+      });
+    }).catch(function() {
+      var opt = document.createElement('option');
+      opt.value = currentDate;
+      opt.textContent = currentDate;
+      dateSelect.appendChild(opt);
+    });
+
+    dateSelect.onchange = function() {
+      var selected = this.value;
+      window.location.href = getDateUrl(selected);
+    };
+
+    dateNav.appendChild(dateSelect);
+    return dateNav;
+  }
+
+  // ===== 控件面板 =====
+  function buildPanel() {
+    var panel = document.createElement('div');
+    panel.className = 'tts-panel';
+
+    panel.appendChild(buildDateNav());
+
+    var accentGroup = document.createElement('div');
+    accentGroup.className = 'tts-panel-group';
+    accentGroup.innerHTML = '<span class="tts-panel-label">Accent</span>';
+    ACCENTS.forEach(function(a) {
+      var btn = document.createElement('button');
+      btn.className = 'tts-panel-btn' + (a === settings.accent ? ' active' : '');
+      btn.textContent = a;
+      btn.dataset.accent = a;
+      accentGroup.appendChild(btn);
+    });
+    panel.appendChild(accentGroup);
+
+    var genderGroup = document.createElement('div');
+    genderGroup.className = 'tts-panel-group';
+    genderGroup.innerHTML = '<span class="tts-panel-label">Voice</span>';
+    GENDERS.forEach(function(g) {
+      var btn = document.createElement('button');
+      btn.className = 'tts-panel-btn' + (g === settings.gender ? ' active' : '');
+      btn.textContent = g === 'male' ? '\u2642 Male' : '\u2640 Female';
+      btn.dataset.gender = g;
+      genderGroup.appendChild(btn);
+    });
+    panel.appendChild(genderGroup);
+
+    var speedGroup = document.createElement('div');
+    speedGroup.className = 'tts-panel-group';
+    speedGroup.innerHTML = '<span class="tts-panel-label">Speed</span>';
+    SPEEDS.forEach(function(s) {
+      var btn = document.createElement('button');
+      btn.className = 'tts-panel-btn' + (s === settings.speed ? ' active' : '');
+      btn.textContent = s + 'x';
+      btn.dataset.speed = s;
+      speedGroup.appendChild(btn);
+    });
+    panel.appendChild(speedGroup);
+
+    return panel;
+  }
+
+  var ACCENTS = ['US', 'GB'];
+  var GENDERS = ['male', 'female'];
+  var SPEEDS = ['0.7', '0.8', '0.9', '1.0'];
+
+  function bindEvents() {
+    var panel = document.querySelector('.tts-panel');
+    if (!panel) return;
+    panel.addEventListener('click', function(e) {
+      var btn = e.target.closest('.tts-panel-btn');
+      if (!btn) return;
+      var changed = false;
+      if (btn.dataset.accent) {
+        if (settings.accent !== btn.dataset.accent) {
+          settings.accent = btn.dataset.accent;
+          changed = true;
+          panel.querySelectorAll('[data-accent]').forEach(function(b) {
+            b.classList.toggle('active', b.dataset.accent === settings.accent);
+          });
+        }
+      } else if (btn.dataset.gender) {
+        if (settings.gender !== btn.dataset.gender) {
+          settings.gender = btn.dataset.gender;
+          changed = true;
+          panel.querySelectorAll('[data-gender]').forEach(function(b) {
+            b.classList.toggle('active', b.dataset.gender === settings.gender);
+          });
+        }
+      } else if (btn.dataset.speed) {
+        if (settings.speed !== btn.dataset.speed) {
+          settings.speed = btn.dataset.speed;
+          changed = true;
+          panel.querySelectorAll('[data-speed]').forEach(function(b) {
+            b.classList.toggle('active', b.dataset.speed === settings.speed);
+          });
+        }
+      }
+      if (changed) {
+        stopAll();
+        console.log('[TTS] Switched to:', settings);
+      }
+    });
+  }
+
+  function init() {
+    var searchBox = document.querySelector('.search-box');
+    if (searchBox) {
+      searchBox.parentNode.insertBefore(buildPanel(), searchBox);
+    } else {
+      document.body.insertBefore(buildPanel(), document.body.firstChild);
+    }
+    initTTS();
+    bindEvents();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+  window.addEventListener('beforeunload', function() { stopAll(); });
+})();
+</script>
+<script>
+// ===== 用户进度跟踪 (纯 localStorage, 无后端) =====
+(function() {
+  var TODAY = window.__TTS_DATE__ || new Date().toISOString().slice(0, 10);
+  var READ_KEY = 'dn_' + TODAY + '_read';
+  var WORDS_KEY = 'dn_' + TODAY + '_words';
+
+  // ===== Storage helpers =====
+  function getJSON(key, def) {
+    try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : def; }
+    catch(e) { return def; }
+  }
+  function setJSON(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch(e) {}
+  }
+
+  // ===== 已读状态 =====
+  function getRead() { return getJSON(READ_KEY, []); }
+  function isRead(id) { return getRead().indexOf(id) !== -1; }
+  function toggleRead(id) {
+    var list = getRead();
+    var i = list.indexOf(id);
+    if (i !== -1) { list.splice(i, 1); }
+    else { list.push(id); }
+    setJSON(READ_KEY, list);
+    refreshAll();
+  }
+
+  // ===== 词汇状态 =====
+  // '': 未掌握 -> 'mastered': 已掌握 -> ''
+  function getWords() { return getJSON(WORDS_KEY, {}); }
+  function getWordStatus(en) { return getWords()[en] || ''; }
+  function cycleWord(en) {
+    var words = getWords();
+    if (words[en] === 'mastered') { delete words[en]; }
+    else { words[en] = 'mastered'; }
+    setJSON(WORDS_KEY, words);
+    refreshAll();
+  }
+
+  // ===== 累计统计 (遍历所有日期的 localStorage) =====
+  function parseDate(s) {
+    var p = s.split('-');
+    return new Date(parseInt(p[0]), parseInt(p[1]) - 1, parseInt(p[2]));
+  }
+  function calcStats() {
+    var totalNews = 0, totalWords = 0, activeDates = [];
+    for (var i = 0; i < localStorage.length; i++) {
+      var key = localStorage.key(i);
+      if (!key || key.indexOf('dn_') !== 0) continue;
+      if (key.indexOf('_read') !== -1) {
+        var reads = getJSON(key, []);
+        if (reads.length > 0) {
+          totalNews += reads.length;
+          activeDates.push(key.replace('dn_', '').replace('_read', ''));
+        }
+      } else if (key.indexOf('_words') !== -1) {
+        var words = getJSON(key, {});
+        for (var w in words) {
+          if (words[w] === 'mastered') totalWords++;
+        }
+      }
+    }
+    // Streak: 从最近活跃日往前数连续天数
+    activeDates.sort();
+    var streak = 0;
+    if (activeDates.length > 0) {
+      var now = new Date();
+      var todayStr = now.toISOString().slice(0, 10);
+      var yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+      var yStr = yesterday.toISOString().slice(0, 10);
+      var last = activeDates[activeDates.length - 1];
+      if (last === todayStr || last === yStr) {
+        streak = 1;
+        for (var j = activeDates.length - 2; j >= 0; j--) {
+          var d1 = parseDate(activeDates[j + 1]);
+          var d2 = parseDate(activeDates[j]);
+          var diff = Math.round((d1 - d2) / 86400000);
+          if (diff === 1) { streak++; }
+          else { break; }
+        }
+      }
+    }
+    return {
+      totalNews: totalNews,
+      totalWords: totalWords,
+      streak: streak,
+      activeDays: activeDates.length
+    };
+  }
+
+  // ===== UI 刷新 =====
+  function refreshAll() {
+    var read = getRead();
+    var words = getWords();
+    var mastered = 0;
+    for (var w in words) { if (words[w] === 'mastered') mastered++; }
+
+    var newsCards = document.querySelectorAll('.news-card');
+    var kwCards = document.querySelectorAll('.kw-card');
+    var newsTotal = newsCards.length;
+    var kwTotal = kwCards.length;
+
+    // 进度条
+    var fill = document.querySelector('.progress-fill');
+    var text = document.querySelector('.progress-text');
+    if (fill && text) {
+      var pct = newsTotal > 0 ? (read.length / newsTotal * 100) : 0;
+      fill.style.width = pct + '%';
+      text.textContent = '今日 ' + read.length + '/' + newsTotal + ' 篇  词汇 ' + mastered + '/' + kwTotal + ' 词';
+    }
+
+    // 统计面板数字
+    var stats = calcStats();
+    var el;
+    el = document.getElementById('sp-news'); if (el) el.textContent = stats.totalNews;
+    el = document.getElementById('sp-words'); if (el) el.textContent = stats.totalWords;
+    el = document.getElementById('sp-streak'); if (el) el.textContent = stats.streak;
+    el = document.getElementById('sp-days'); if (el) el.textContent = stats.activeDays;
+  }
+
+  // ===== 初始化 =====
+  function initProgress() {
+    // 1. 新闻卡片: 添加已读按钮
+    var newsCards = document.querySelectorAll('.news-card');
+    newsCards.forEach(function(card, i) {
+      var id = 'n' + i;
+      card.setAttribute('data-nid', id);
+
+      var btn = document.createElement('button');
+      btn.className = 'read-btn';
+      btn.innerHTML = '&#10003;';
+      btn.title = '标记已读';
+      if (isRead(id)) {
+        card.classList.add('read');
+        btn.classList.add('read');
+      }
+      btn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        e.preventDefault();
+        var nid = card.getAttribute('data-nid');
+        toggleRead(nid);
+        var nowRead = isRead(nid);
+        card.classList.toggle('read', nowRead);
+        btn.classList.toggle('read', nowRead);
+      });
+      card.appendChild(btn);
+    });
+
+    // 2. 关键词卡片: ✓ 按钮 (inline, 跟 TTS 图标并排)
+    var kwCards = document.querySelectorAll('.kw-card');
+    kwCards.forEach(function(card) {
+      var enEl = card.querySelector('.kw-en');
+      if (!enEl) return;
+      // 用 data-text 取干净文本 (TTS JS 已设置, 避免读到图标字符)
+      var en = enEl.getAttribute('data-text') || enEl.textContent.trim();
+
+      var status = getWordStatus(en);
+      if (status === 'mastered') card.classList.add('mastered');
+
+      // ✓ 按钮 — 跟在 TTS 图标后面, 与新闻卡片同款打钩风格
+      var kwBtn = document.createElement('button');
+      kwBtn.className = 'kw-status-btn';
+      if (status === 'mastered') kwBtn.classList.add('mastered');
+      kwBtn.innerHTML = status === 'mastered' ? '&#10003;' : '';
+      kwBtn.title = '标记已掌握';
+
+      function updateKwVisual() {
+        var ns = getWordStatus(en);
+        card.classList.toggle('mastered', ns === 'mastered');
+        kwBtn.classList.toggle('mastered', ns === 'mastered');
+        kwBtn.innerHTML = ns === 'mastered' ? '&#10003;' : '';
+      }
+
+      kwBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        e.preventDefault();
+        cycleWord(en);
+        updateKwVisual();
+      });
+      enEl.appendChild(kwBtn);
+    });
+
+    // 3. 进度条 (插入到 header 之后)
+    var header = document.querySelector('.header');
+    if (header) {
+      var bar = document.createElement('div');
+      bar.className = 'progress-bar';
+      bar.innerHTML = '<span class="progress-text">今日 0/0 篇  词汇 0/0 词</span>' +
+        '<div class="progress-track"><div class="progress-fill"></div></div>';
+      header.parentNode.insertBefore(bar, header.nextSibling);
+    }
+
+    // 4. 统计按钮 + 浮层面板
+    var statsBtn = document.createElement('button');
+    statsBtn.className = 'stats-btn';
+    statsBtn.textContent = '\u{1F4CA}';
+    statsBtn.title = '学习统计';
+    document.body.appendChild(statsBtn);
+
+    var overlay = document.createElement('div');
+    overlay.className = 'stats-overlay';
+    document.body.appendChild(overlay);
+
+    var panel = document.createElement('div');
+    panel.className = 'stats-panel';
+    panel.innerHTML =
+      '<h3>学习统计 <button class="stats-close">&times;</button></h3>' +
+      '<div class="stats-grid">' +
+        '<div class="stats-item"><div class="stats-num" id="sp-news">0</div><div class="stats-label">累计已读</div></div>' +
+        '<div class="stats-item"><div class="stats-num" id="sp-words">0</div><div class="stats-label">已掌握词</div></div>' +
+        '<div class="stats-item"><div class="stats-num" id="sp-streak">0</div><div class="stats-label">连续天数</div></div>' +
+        '<div class="stats-item"><div class="stats-num" id="sp-days">0</div><div class="stats-label">活跃天数</div></div>' +
+      '</div>' +
+      '<div class="stats-actions">' +
+        '<button class="sp-export">导出进度</button>' +
+        '<button class="sp-import">导入进度</button>' +
+        '<button class="sp-reset danger">重置今日</button>' +
+      '</div>';
+    document.body.appendChild(panel);
+
+    // 面板开关
+    statsBtn.addEventListener('click', function() {
+      overlay.classList.add('show');
+      panel.classList.add('show');
+      refreshAll();
+    });
+    function closePanel() {
+      overlay.classList.remove('show');
+      panel.classList.remove('show');
+    }
+    overlay.addEventListener('click', closePanel);
+    panel.querySelector('.stats-close').addEventListener('click', closePanel);
+
+    // 导出
+    panel.querySelector('.sp-export').addEventListener('click', function() {
+      var data = {};
+      for (var i = 0; i < localStorage.length; i++) {
+        var key = localStorage.key(i);
+        if (key && key.indexOf('dn_') === 0) {
+          data[key] = localStorage.getItem(key);
+        }
+      }
+      var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'daily-news-progress-' + TODAY + '.json';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    // 导入
+    panel.querySelector('.sp-import').addEventListener('click', function() {
+      var input = document.createElement('input');
+      input.type = 'file';
+      input.accept = '.json';
+      input.addEventListener('change', function(e) {
+        var file = e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function(ev) {
+          try {
+            var data = JSON.parse(ev.target.result);
+            var count = 0;
+            for (var key in data) {
+              if (key.indexOf('dn_') === 0) {
+                localStorage.setItem(key, data[key]);
+                count++;
+              }
+            }
+            alert('导入成功! (' + count + ' 条记录)\n页面将刷新。');
+            location.reload();
+          } catch(err) {
+            alert('导入失败: 文件格式错误');
+          }
+        };
+        reader.readAsText(file);
+      });
+      input.click();
+    });
+
+    // 重置今日
+    panel.querySelector('.sp-reset').addEventListener('click', function() {
+      if (confirm('确定要重置今日的进度吗?\n(已读和词汇状态将清空, 历史数据不受影响)')) {
+        localStorage.removeItem(READ_KEY);
+        localStorage.removeItem(WORDS_KEY);
+        location.reload();
+      }
+    });
+
+    // 初始渲染
+    refreshAll();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initProgress);
+  } else {
+    initProgress();
   }
 })();
 </script>
