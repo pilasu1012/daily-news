@@ -1,0 +1,2719 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="theme-color" content="#0f172a">
+<title>每日新闻中英对照 2026-11-26</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #1e293b;
+  --text-secondary: #64748b;
+  --border: #e2e8f0;
+  --accent: #3b82f6;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08);
+  --card-gap: 12px;
+}
+/* Light green theme */
+body.green-mode {
+  --bg: #f0fdf4;
+  --card-bg: #f8fafc;
+}
+/* Light gray theme */
+body.gray-mode {
+  --bg: #f3f4f6;
+  --card-bg: #fafafa;
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 60px;
+}
+.header {
+  background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+  color: white;
+  padding: 20px 16px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.theme-toggle {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.25);
+  color: white;
+  border-radius: 20px;
+  padding: 5px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+}
+.theme-toggle:active {
+  background: rgba(255,255,255,0.25);
+}
+.header h1 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.header .date {
+  font-size: 13px;
+  opacity: 0.8;
+}
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 8px;
+  font-size: 12px;
+  opacity: 0.85;
+}
+.stats span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.legend {
+  background: var(--card-bg);
+  margin: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  font-size: 13px;
+}
+.legend-title {
+  font-weight: 700;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+.legend-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+}
+.legend-sample {
+  font-weight: 700;
+  font-size: 13px;
+}
+.section-title {
+  padding: 16px 16px 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.section-title .icon {
+  font-size: 20px;
+}
+.country-section {
+  margin: 0 12px 16px;
+}
+.country-header {
+  padding: 10px 14px;
+  background: var(--card-bg);
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: var(--card-gap);
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.news-card {
+  background: var(--card-bg);
+  margin-bottom: var(--card-gap);
+  padding: 14px 16px;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  border-left: 3px solid transparent;
+}
+.news-card:last-child {
+  margin-bottom: 0;
+}
+.tags {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.tag {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+.tag-country {
+  background: #f1f5f9;
+  color: #475569;
+}
+.tag-category {
+  background: #eff6ff;
+  color: #2563eb;
+}
+.en-text {
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 10px;
+  color: #1e293b;
+  word-break: break-word;
+}
+.zh-text {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #475569;
+  padding-left: 10px;
+  border-left: 3px solid var(--border);
+  word-break: break-word;
+}
+.source-link {
+  margin-top: 8px;
+  font-size: 12px;
+}
+.source-link a {
+  color: var(--accent);
+  text-decoration: none;
+  word-break: break-all;
+}
+.source-link a:active {
+  opacity: 0.7;
+}
+.kw {
+  font-weight: 700;
+  cursor: help;
+  border-bottom: 2px solid currentColor;
+  padding-bottom: 0;
+}
+.keywords-section {
+  margin: 0 12px;
+  background: var(--card-bg);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.kw-card {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.kw-card:last-child {
+  border-bottom: none;
+}
+.kw-pair {
+  flex: 1;
+  min-width: 0;
+}
+.kw-en {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.kw-zh {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.kw-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.kw-cat {
+  font-size: 11px;
+  color: var(--text-secondary);
+  background: #f1f5f9;
+  padding: 2px 6px;
+  border-radius: 8px;
+}
+.kw-diff {
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 8px;
+  font-weight: 600;
+  color: white;
+}
+.footer {
+  text-align: center;
+  padding: 20px 16px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.back-top {
+  position: fixed;
+  bottom: 20px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: white;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 2px 12px rgba(59,130,246,0.4);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.search-box {
+  margin: 12px;
+  position: relative;
+}
+.search-box input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 14px;
+  background: var(--card-bg);
+  outline: none;
+}
+.search-box input:focus {
+  border-color: var(--accent);
+}
+
+@media (max-width: 480px) {
+  .header h1 { font-size: 16px; }
+  .en-text, .zh-text { font-size: 13px; line-height: 1.75; }
+  .news-card { padding: 12px 12px; }
+  .country-section { margin: 0 8px 16px; }
+  .legend { margin: 8px; padding: 10px 12px; }
+}
+</style>
+<style>
+/* ===== TTS 控件面板 (顶部) ===== */
+.tts-panel {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid #e5e7eb;
+  padding: 10px 16px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 12px;
+  color: #374151;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 0 -16px 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+.tts-panel-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.tts-panel-label {
+  color: #6b7280;
+  font-weight: 500;
+  margin-right: 2px;
+}
+.tts-panel-btn {
+  border: 1px solid #d1d5db;
+  background: #fff;
+  color: #374151;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: all 0.15s;
+  user-select: none;
+}
+.tts-panel-btn:hover { border-color: #9ca3af; }
+.tts-panel-btn.active {
+  background: #3b82f6;
+  border-color: #3b82f6;
+  color: #fff;
+}
+@media (max-width: 640px) {
+  .tts-panel { font-size: 11px; padding: 8px 10px; gap: 8px; }
+  .tts-panel-btn { padding: 2px 6px; font-size: 11px; }
+}
+
+/* ===== TTS 声音图标 ===== */
+.tts-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  padding: 0 2px;
+  vertical-align: middle;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  transition: opacity 0.2s, transform 0.1s;
+}
+.tts-icon:active { transform: scale(0.85); }
+.tts-icon.playing {
+  animation: tts-pulse 0.8s ease-in-out infinite;
+}
+@keyframes tts-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+}
+.en-text .tts-sentence {
+  float: right;
+  font-size: 16px;
+  margin: 2px 0 0 4px;
+  opacity: 0.3;
+  transition: opacity 0.2s;
+}
+.en-text:hover .tts-sentence { opacity: 0.7; }
+.tts-sentence.playing { opacity: 1; color: #3b82f6; }
+.kw-en .tts-kw {
+  margin-left: 6px;
+  font-size: 13px;
+  opacity: 0.4;
+}
+.kw-en:hover .tts-kw { opacity: 0.8; }
+.tts-kw.playing { opacity: 1; color: #3b82f6; }
+.tts-highlight {
+  background: rgba(59, 130, 246, 0.15) !important;
+  border-radius: 3px;
+}
+</style>
+<style>
+/* ===== 用户进度跟踪 ===== */
+.news-card { position: relative; }
+.kw-card { position: relative; cursor: pointer; }
+
+/* 进度条 */
+.progress-bar {
+  background: var(--card-bg, #fff);
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--text-secondary, #64748b);
+  border-bottom: 1px solid var(--border, #e2e8f0);
+}
+.progress-track {
+  flex: 1;
+  height: 6px;
+  background: #e5e7eb;
+  border-radius: 3px;
+  overflow: hidden;
+  max-width: 200px;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #3b82f6, #2563eb);
+  border-radius: 3px;
+  transition: width 0.4s ease;
+  width: 0%;
+}
+.progress-text {
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--text, #1e293b);
+}
+
+/* 新闻已读按钮 */
+.read-btn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid #cbd5e1;
+  background: rgba(255,255,255,0.9);
+  cursor: pointer;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  padding: 0;
+  line-height: 1;
+  color: #94a3b8;
+  opacity: 0.35;
+  transition: all 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.read-btn:hover {
+  opacity: 0.8;
+  border-color: #3b82f6;
+  color: #3b82f6;
+}
+.read-btn.read {
+  opacity: 1;
+  background: #3b82f6;
+  border-color: #3b82f6;
+  color: #fff;
+}
+.news-card.read {
+  opacity: 0.5;
+}
+
+/* 关键词掌握状态 */
+.kw-card.learning {
+  box-shadow: inset 3px 0 0 #f59e0b;
+}
+.kw-card.mastered {
+  box-shadow: inset 3px 0 0 #16a34a;
+  background: rgba(22, 163, 74, 0.06);
+}
+.kw-card.mastered .kw-en {
+  color: #15803d;
+}
+
+/* 关键词状态按钮 (inline, 跟在 TTS 图标后面, 与新闻 ✓ 同款) */
+.kw-status-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid #cbd5e1;
+  background: transparent;
+  cursor: pointer;
+  font-size: 11px;
+  padding: 0;
+  line-height: 1;
+  color: #94a3b8;
+  opacity: 0.3;
+  margin-left: 16px;
+  vertical-align: middle;
+  transition: all 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.kw-status-btn:hover {
+  opacity: 0.7;
+  border-color: #3b82f6;
+  color: #3b82f6;
+}
+.kw-status-btn.mastered {
+  opacity: 1;
+  background: #3b82f6;
+  border-color: #3b82f6;
+  color: #fff;
+}
+
+/* 统计面板 */
+.stats-btn {
+  position: fixed;
+  bottom: 20px;
+  left: 16px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #1e293b;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+  z-index: 200;
+  transition: transform 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.stats-btn:active { transform: scale(0.88); }
+.stats-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  z-index: 300;
+  display: none;
+}
+.stats-overlay.show { display: block; }
+.stats-panel {
+  position: fixed;
+  bottom: 74px;
+  left: 16px;
+  right: 16px;
+  max-width: 380px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  z-index: 301;
+  padding: 18px;
+  display: none;
+  font-size: 13px;
+  color: #1e293b;
+}
+.stats-panel.show { display: block; }
+.stats-panel h3 {
+  font-size: 16px;
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.stats-close {
+  cursor: pointer;
+  font-size: 18px;
+  color: #94a3b8;
+  background: none;
+  border: none;
+  padding: 0;
+  line-height: 1;
+}
+.stats-close:hover { color: #475569; }
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.stats-item {
+  text-align: center;
+  padding: 12px 8px;
+  background: #f8fafc;
+  border-radius: 10px;
+}
+.stats-num {
+  font-size: 26px;
+  font-weight: 800;
+  color: #1e293b;
+  line-height: 1.2;
+}
+.stats-label {
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 4px;
+}
+.stats-actions {
+  display: flex;
+  gap: 8px;
+}
+.stats-actions button {
+  flex: 1;
+  padding: 9px 4px;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 12px;
+  color: #374151;
+  transition: background 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.stats-actions button:hover { background: #f8fafc; }
+.stats-actions button:active { background: #e2e8f0; }
+.stats-actions button.danger {
+  color: #dc2626;
+  border-color: #fecaca;
+}
+.stats-actions button.danger:hover { background: #fef2f2; }
+
+@media (max-width: 480px) {
+  .progress-bar { font-size: 11px; padding: 6px 10px; gap: 8px; }
+  .progress-track { max-width: 120px; }
+  .stats-panel { padding: 14px; }
+  .stats-num { font-size: 22px; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <button class="theme-toggle" onclick="toggleTheme()" title="切换背景色">🎨 模式</button>
+  <h1>每日新闻中英对照</h1>
+  <div class="date">2026-11-26</div>
+  <div class="stats">
+    <span>44 条新闻</span>
+    <span>76 个关键词</span>
+    <span>16 个国家/地区</span>
+  </div>
+</div>
+
+<div class="search-box">
+  <input type="text" id="searchInput" placeholder="搜索新闻或关键词..." oninput="filterContent()">
+</div>
+
+<div class="legend">
+  <div class="legend-title">关键词难度色标</div>
+  <div class="legend-items">
+<div class="legend-item"><span class="legend-sample" style="color:#16a34a">keyword</span> 初级</div><div class="legend-item"><span class="legend-sample" style="color:#2563eb">keyword</span> 中级</div><div class="legend-item"><span class="legend-sample" style="color:#dc2626">keyword</span> 高级</div>
+  </div>
+</div>
+
+<div class="section-title"><span class="icon">📰</span> 新闻摘要</div>
+
+<div class="country-section" data-search="澳大利亚">
+  <div class="country-header">
+    <span>🇦🇺 澳大利亚</span>
+    <span style="font-size:12px;color:var(--text-secondary);font-weight:400">3 条</span>
+  </div>
+
+  <div class="news-card" data-search="澳大利亚 环境政策 Australia's Bureau of Meteorology forecast that the country's overall summer temperatures will be above the long-term average, with some regions facing more extreme heatwave conditions, as the El Nino phenomenon strengthens and rainfall across much of the tropical north and parts of the southeast is expected to be below normal. 澳大利亚气象局（Bureau of Meteorology）预测，随着厄尔尼诺（El Nino Southern Oscillation）现象增强，今年夏季全国气温将高于常年同期平均水平，部分地区可能面临更为极端的 heatwave（热浪）天气，热带北部大部及东南部部分地区降雨量预计低于常年。">
+    <div class="tags">
+      <span class="tag tag-country">🇦🇺 澳大利亚</span>
+      <span class="tag tag-category">环境政策</span>
+    </div>
+    <div class="en-text">Australia's <span class="kw" style="color:#dc2626;font-weight:700;" title="Bureau of Meteorology / 澳大利亚气象局 / 高级">Bureau of Meteorology</span> forecast that the country's overall summer temperatures will be above the long-term average, with some regions facing more extreme <span class="kw" style="color:#dc2626;font-weight:700;" title="heatwave / 热浪 / 高级">heatwave</span> conditions, as the El Nino phenomenon strengthens and rainfall across much of the tropical north and parts of the southeast is expected to be below normal.</div>
+    <div class="zh-text"><span class="kw" style="color:#dc2626;font-weight:700;" title="Bureau of Meteorology / 澳大利亚气象局 / 高级">澳大利亚气象局</span>（Bureau of Meteorology）预测，随着厄尔尼诺（El Nino Southern Oscillation）现象增强，今年夏季全国气温将高于常年同期平均水平，部分地区可能面临更为极端的 <span class="kw" style="color:#dc2626;font-weight:700;" title="heatwave / 热浪 / 高级">heatwave</span>（<span class="kw" style="color:#dc2626;font-weight:700;" title="heatwave / 热浪 / 高级">热浪</span>）天气，热带北部大部及东南部部分地区降雨量预计低于常年。</div>
+    <div class="source-link"><a href="https://www.sbs.com.au/language/chinese/zh-hans/podcast-episode/sbs-news-flash-in-mandarin-bom-forcasts-above-average-temperatures-for-australia-this-summer/1hmq5xyo7" target="_blank" rel="noopener">🔗 来源链接</a></div>
+  </div>
+
+  <div class="news-card" data-search="澳大利亚 科技 US artificial intelligence company Anthropic's planned 32 billion Australian dollar data center in Queensland has received federal environmental approval, set to become one of the largest projects of its kind in Australia, though the project also faces local opposition. 美国人工智能（AI Artificial Intelligence）公司Anthropic计划在昆士兰州投资320亿澳元建设的 data center（数据中心）已获得联邦政府环境审批，有望成为澳大利亚规模最大的同类项目之一，但项目也面临当地反对声音。">
+    <div class="tags">
+      <span class="tag tag-country">🇦🇺 澳大利亚</span>
+      <span class="tag tag-category">科技</span>
+    </div>
+    <div class="en-text">US <span class="kw" style="color:#dc2626;font-weight:700;" title="artificial intelligence / 人工智能 / 高级">artificial intelligence</span> company Anthropic's planned 32 billion Australian dollar <span class="kw" style="color:#dc2626;font-weight:700;" title="data center / 数据中心 / 高级">data center</span> in Queensland has received federal environmental approval, set to become one of the largest projects of its kind in Australia, though the project also faces local opposition.</div>
+    <div class="zh-text">美国<span class="kw" style="color:#dc2626;font-weight:700;" title="artificial intelligence / 人工智能 / 高级">人工智能</span>（AI Artificial Intelligence）公司Anthropic计划在昆士兰州<span class="kw" style="color:#dc2626;font-weight:700;" title="investment / 投资 / 高级">投资</span>320亿澳元建设的 data center（<span class="kw" style="color:#dc2626;font-weight:700;" title="data center / 数据中心 / 高级">数据中心</span>）已获得联邦政府环境审批，有望成为澳大利亚规模最大的同类项目之一，但项目也面临当地反对声音。</div>
+    <div class="source-link"><a href="https://www.sbs.com.au/language/chinese/zh-hans/podcast-episode/sbs-news-flash-in-mandarin-bom-forcasts-above-average-temperatures-for-australia-this-summer/1hmq5xyo7" target="_blank" rel="noopener">🔗 来源链接</a></div>
+  </div>
+
+  <div class="news-card" data-search="澳大利亚 灾害 An out-of-control wildfire on Tasmania's Flinders Island continues to spread and has damaged multiple homes, with emergency warnings remaining in place as thick smoke drifts southward and some residents already missing the safe window to evacuate. 澳大利亚塔斯马尼亚州弗林德斯岛（Flinders Island）的 wildfire（森林火灾）持续蔓延，多处住宅受损，紧急警告仍然生效，浓烟持续向南飘散，部分居民已错过安全撤离窗口。">
+    <div class="tags">
+      <span class="tag tag-country">🇦🇺 澳大利亚</span>
+      <span class="tag tag-category">灾害</span>
+    </div>
+    <div class="en-text">An out-of-control <span class="kw" style="color:#dc2626;font-weight:700;" title="wildfire / 森林火灾 / 高级">wildfire</span> on Tasmania's Flinders Island continues to spread and has damaged multiple homes, with emergency warnings remaining in place as thick smoke drifts southward and some residents already missing the safe window to evacuate.</div>
+    <div class="zh-text">澳大利亚塔斯马尼亚州弗林德斯岛（Flinders Island）的 <span class="kw" style="color:#dc2626;font-weight:700;" title="wildfire / 森林火灾 / 高级">wildfire</span>（<span class="kw" style="color:#dc2626;font-weight:700;" title="wildfire / 森林火灾 / 高级">森林火灾</span>）持续蔓延，多处住宅受损，紧急警告仍然生效，浓烟持续向南飘散，部分居民已错过安全撤离窗口。</div>
+    <div class="source-link"><a href="https://www.sbs.com.au/language/chinese/zh-hans/podcast-episode/sbs-news-flash-in-mandarin-bom-forcasts-above-average-temperatures-for-australia-this-summer/1hmq5xyo7" target="_blank" rel="noopener">🔗 来源链接</a></div>
+  </div>
+</div>
+<div class="country-section" data-search="巴西">
+  <div class="country-header">
+    <span>🇧🇷 巴西</span>
+    <span style="font-size:12px;color:var(--text-secondary);font-weight:400">2 条</span>
+  </div>
+
+  <div class="news-card" data-search="巴西 经济 Brazil's IPCA-15 consumer price index rose 0.22 percent through mid-November, easing from 0.32 percent in October and below the 0.34 percent expected by economists, statistics agency IBGE reported on November 26, with the 12-month inflation rate at 4.64 percent and early Black Friday discounts tempering prices despite food costs rising 1.51 percent. 巴西国家地理与统计局（IBGE）11月26日发布数据显示，11月中旬消费者价格指数（CPI Consumer Price Index）环比上涨0.22%，低于经济学家预期的0.34%，12个月累计 inflation（通胀）率为4.64%，黑色星期五（Black Friday）提前促销抑制了物价，但食品价格环比上涨1.51%。">
+    <div class="tags">
+      <span class="tag tag-country">🇧🇷 巴西</span>
+      <span class="tag tag-category">经济</span>
+    </div>
+    <div class="en-text">Brazil's IPCA-15 consumer price index rose 0.22 percent through mid-November, easing from 0.32 percent in October and below the 0.34 percent expected by economists, statistics agency <span class="kw" style="color:#2563eb;font-weight:700;" title="IBGE / 统计局 / 中级">IBGE</span> reported on November 26, with the 12-month <span class="kw" style="color:#dc2626;font-weight:700;" title="inflation / 通胀 / 高级">inflation</span> rate at 4.64 percent and early <span class="kw" style="color:#dc2626;font-weight:700;" title="Black Friday / 黑色星期五 / 高级">Black Friday</span> discounts tempering prices despite food costs rising 1.51 percent.</div>
+    <div class="zh-text">巴西国家地理与<span class="kw" style="color:#2563eb;font-weight:700;" title="IBGE / 统计局 / 中级">统计局</span>（IBGE）11月26日发布数据显示，11月中旬消费者价格指数（CPI Consumer Price Index）环比上涨0.22%，低于经济学家预期的0.34%，12个月累计 inflation（<span class="kw" style="color:#dc2626;font-weight:700;" title="inflation / 通胀 / 高级">通胀</span>）率为4.64%，<span class="kw" style="color:#dc2626;font-weight:700;" title="Black Friday / 黑色星期五 / 高级">黑色星期五</span>（Black Friday）提前促销抑制了物价，但食品价格环比上涨1.51%。</div>
+    <div class="source-link"><a href="https://www.streetinsider.com/Reuters/Brazil+mid-November+inflation+eases%2C+comes+in+below+expectations%C2%A0/27404615.html" target="_blank" rel="noopener">🔗 来源链接</a></div>
+  </div>
+
+  <div class="news-card" data-search="巴西 经济 Brazil's foreign direct investment inflows cooled to 9.10 billion US dollars in October while the current account deficit narrowed to 4.0 billion dollars, central bank balance-of-payments data released on November 26 showed. 巴西中央银行（Central Bank）11月26日发布的国际收支数据显示，10月外国直接投资（FDI Foreign Direct Investment）流入降至91亿美元，经常账户（current account）逆差收窄至40亿美元。">
+    <div class="tags">
+      <span class="tag tag-country">🇧🇷 巴西</span>
+      <span class="tag tag-category">经济</span>
+    </div>
+    <div class="en-text">Brazil's foreign direct <span class="kw" style="color:#dc2626;font-weight:700;" title="investment / 投资 / 高级">investment</span> inflows cooled to 9.10 billion US dollars in October while the <span class="kw" style="color:#dc2626;font-weight:700;" title="current account / 经常账户 / 高级">current account</span> deficit narrowed to 4.0 billion dollars, <span class="kw" style="color:#dc2626;font-weight:700;" title="Central Bank / 巴西中央银行 / 高级">central bank</span> balance-of-payments data released on November 26 showed.</div>
+    <div class="zh-text"><span class="kw" style="color:#dc2626;font-weight:700;" title="Central Bank / 巴西中央银行 / 高级">巴西中央银行</span>（Central Bank）11月26日发布的国际收支数据显示，10月外国直接<span class="kw" style="color:#dc2626;font-weight:700;" title="investment / 投资 / 高级">投资</span>（FDI Foreign Direct Investment）流入降至91亿美元，<span class="kw" style="color:#dc2626;font-weight:700;" title="current account / 经常账户 / 高级">经常账户</span>（current account）逆差收窄至40亿美元。</div>
+    <div class="source-link"><a href="https://www.fx.co/cn/forex-news/2160079" target="_blank" rel="noopener">🔗 来源链接</a></div>
+  </div>
+</div>
+<div class="country-section" data-search="加拿大">
+  <div class="country-header">
+    <span>🇨🇦 加拿大</span>
+    <span style="font-size:12px;color:var(--text-secondary);font-weight:400">2 条</span>
+  </div>
+
+  <div class="news-card" data-search="加拿大 经济 Data released on November 26 showed Canada's average weekly earnings growth slowed to 3.30 percent in September, signalling a gradual cooling of wage pressures in the Canadian labour market. 加拿大11月26日发布的数据显示，9月平均每周收入（average weekly earnings）同比增速放缓至3.30%，表明加拿大劳动力市场的工资压力正逐步缓解。">
+    <div class="tags">
+      <span class="tag tag-country">🇨🇦 加拿大</span>
+      <span class="tag tag-category">经济</span>
+    </div>
+    <div class="en-text">Data released on November 26 showed Canada's <span class="kw" style="color:#dc2626;font-weight:700;" title="average weekly earnings / 平均每周收入 / 高级">average weekly earnings</span> growth slowed to 3.30 percent in September, signalling a gradual cooling of wage pressures in the Canadian labour market.</div>
+    <div class="zh-text">加拿大11月26日发布的数据显示，9月<span class="kw" style="color:#dc2626;font-weight:700;" title="average weekly earnings / 平均每周收入 / 高级">平均每周收入</span>（average weekly earnings）同比增速放缓至3.30%，表明加拿大劳动力市场的工资压力正逐步缓解。</div>
+    <div class="source-link"><a href="https://www.fx.co/cn/forex-news/2160079" target="_blank" rel="noopener">🔗 来源链接</a></div>
+  </div>
+
+  <div class="news-card" data-search="加拿大 社会 Canada has shortened the work permit processing time for Indian applicants to nine weeks, while waiting times for Indian visitor visas have lengthened, according to a November 26 news roundup, as the two countries continue to repair diplomatic and economic ties. 据11月26日新闻汇总，加拿大将印度申请人的 work permit（工作许可）办理周期缩短至9周，但印度访客签证的等待时间有所延长，两国持续修复外交与经贸关系。">
+    <div class="tags">
+      <span class="tag tag-country">🇨🇦 加拿大</span>
+      <span class="tag tag-category">社会</span>
+    </div>
+    <div class="en-text">Canada has shortened the <span class="kw" style="color:#dc2626;font-weight:700;" title="work permit / 工作许可 / 高级">work permit</span> processing time for Indian applicants to nine weeks, while waiting times for Indian visitor visas have lengthened, according to a November 26 news roundup, as the two countries continue to repair diplomatic and economic ties.</div>
+    <div class="zh-text">据11月26日新闻汇总，加拿大将印度申请人的 work permit（<span class="kw" style="color:#dc2626;font-weight:700;" title="work permit / 工作许可 / 高级">工作许可</span>）办理周期缩短至9周，但印度访客签证的等待时间有所延长，两国持续修复外交与经贸关系。</div>
+    <div class="source-link"><a href="https://news.qq.com/rain/a/20261126A0BK2M00" target="_blank" rel="noopener">🔗 来源链接</a></div>
+  </div>
+</div>
+<div class="country-section" data-search="中国">
+  <div class="country-header">
+    <span>🇨🇳 中国</span>
+    <span style="font-size:12px;color:var(--text-secondary);font-weight:400">7 条</span>
+  </div>
+
+  <div class="news-card" data-search="中国 经济 China's Ministry of Commerce said on November 26 that it firmly opposes the United States' Section 301 investigation and proposed tariffs on China and other economies, calling the investigation a typical act of unilateralism that seriously damages the international economic order and violates World Trade Organization rules. 中国商务部11月26日表示，坚决反对美方301调查（Section 301 investigation）及对中国等经济体加征关税（tariff），称301调查是典型的单边主义行为，严重破坏国际经济秩序、违反世界贸易组织（WTO World Trade Organization）规则。">
+    <div class="tags">
+      <span class="tag tag-country">🇨🇳 中国</span>
+      <span class="tag tag-category">经济</span>
+    </div>
+    <div class="en-text">China's Ministry of Commerce said on November 26 that it firmly opposes the United States' <span class="kw" style="color:#dc2626;font-weight:700;" title="Section 301 investigation / 调查 / 高级">Section 301 investigation</span> and proposed <span class="kw" style="color:#dc2626;font-weight:700;" title="tariff / 经济体加征关税 / 高级">tariffs</span> on China and other economies, calling the investigation a typical act of unilateralism that seriously damages the international economic order and violates World Trade Organization rules.</div>
+    <div class="zh-text">中国商务部11月26日表示，坚决反对美方301<span class="kw" style="color:#dc2626;font-weight:700;" title="Section 301 investigation / 调查 / 高级">调查</span>（Section 301 investigation）及对中国等<span class="kw" style="color:#dc2626;font-weight:700;" title="tariff / 经济体加征关税 / 高级">经济体加征关税</span>（tariff），称301<span class="kw" style="color:#dc2626;font-weight:700;" title="Section 301 investigation / 调查 / 高级">调查</span>是典型的单边主义行为，严重破坏国际经济秩序、违反世界贸易组织（WTO World Trade Organization）规则。</div>
+    <div class="source-link"><a href="https://cn.chinadaily.com.cn/5b753f9fa310030f813cf408/5bd54ba2bt%20%E6%90%9C%E7%B4%A2,%E8%87%B4%E6%88%91%E4%BB%AC%E5%8D%95%E7%BA%AF%E7%9A%84%E5%B0%8F%E7%BE%8E%E5%A5%BD%20%E7%94%B5%E8%A7%86%E5%89%A7,%E6%88%90%E7%89%88%E4%BA%BA%E6%80%A7%E8%A7%86%E9%A2%91APP%E4%B8%8B%E8%BD%BD,av%E5%9C%A8%E7%BA%BF,%E5%B0%91%E5%B9%B4%E6%AD%8C%E8%A1%8Ca3101a87ca8ff5ee/5bd54bdea3101a87ca8ff5f0" target="_blank" rel="noopener">🔗 来源链接</a></div>
+  </div>
+
+  <div class="news-card" data-search="中国 航天 China successfully launched the Yaogan-49 Group 01 satellites into preset orbit using a Long March-2D carrier rocket from the Xichang Satellite Launch Center at 5:38 p.m. Beijing time on November 26, marking another success for the country's remote sensing satellite program. 北京时间2026年11月26日17时38分，中国在西昌卫星发射中心使用长征二号丁 carrier rocket（运载火箭）成功将遥感四十九号01组 satellite（卫星）发射升空，卫星顺利进入预定轨道，发射任务取得圆满成功。">
+    <div class="tags">
+      <span class="tag tag-country">🇨🇳 中国</span>
+      <span class="tag tag-category">航天</span>
+    </div>
+    <div class="en-text">China successfully launched the Yaogan-49 Group 01 <span class="kw" style="color:#dc2626;font-weight:700;" title="satellite / 卫星 / 高级">satellites</span> into preset orbit using a Long March-2D <span class="kw" style="color:#dc2626;font-weight:700;" title="carrier rocket / 运载火箭 / 高级">carrier rocket</span> from the Xichang <span class="kw" style="color:#dc2626;font-weight:700;" title="satellite / 卫星 / 高级">Satellite</span> Launch Center at 5:38 p.m. Beijing time on November 26, marking another success for the country's remote sensing <span class="kw" style="color:#dc2626;font-weight:700;" title="satellite / 卫星 / 高级">satellite</span> program.</div>
+    <div class="zh-text">北京时间2026年11月26日17时38分，中国在西昌<span class="kw" style="color:#dc2626;font-weight:700;" title="satellite / 卫星 / 高级">卫星</span>发射中心使用长征二号丁 carrier rocket（<span class="kw" style="color:#dc2626;font-weight:700;" title="carrier rocket / 运载火箭 / 高级">运载火箭</span>）成功将遥感四十九号01组 satellite（<span class="kw" style="color:#dc2626;font-weight:700;" title="satellite / 卫星 / 高级">卫星</span>）发射升空，<span class="kw" style="color:#dc2626;font-weight:700;" title="satellite / 卫星 / 高级">卫星</span>顺利进入预定轨道，发射任务取得圆满成功。</div>
+    <div class="source-link"><a href="https://cn.chinadaily.com.cn/5b753f9fa310030f813cf408/5bd54ba2bt%20%E6%90%9C%E7%B4%A2,%E8%87%B4%E6%88%91%E4%BB%AC%E5%8D%95%E7%BA%AF%E7%9A%84%E5%B0%8F%E7%BE%8E%E5%A5%BD%20%E7%94%B5%E8%A7%86%E5%89%A7,%E6%88%90%E7%89%88%E4%BA%BA%E6%80%A7%E8%A7%86%E9%A2%91APP%E4%B8%8B%E8%BD%BD,av%E5%9C%A8%E7%BA%BF,%E5%B0%91%E5%B9%B4%E6%AD%8C%E8%A1%8Ca3101a87ca8ff5ee/5bd54bdea3101a87ca8ff5f0" target="_blank" rel="noopener">🔗 来源链接</a></div>
+  </div>
+
+  <div class="news-card" data-search="中国 航天 The Xiong'an Satellite Assembly, Integration and Testing Center officially went into operation on November 26, comprising a satellite flexible production line and a testing center to provide one-stop technical services from satellite development to pre-launch testing for commercial space enterprises. 雄安卫星总装、集成与测试中心11月26日正式投入运行，由卫星柔性产线和测试中心组成，可为 commercial space（商业航天）企业提供从卫星研发试制到发射前测试的一站式技术服务，降低企业研发成本、提高研制效率。">
+    <div class="tags">
+      <span class="tag tag-country">🇨🇳 中国</span>
+      <span class="tag tag-category">航天</span>
+    </div>
+    <div class="en-text">The Xiong'an <span class="kw" style="color:#dc2626;font-weight:700;" title="satellite / 卫星 / 高级">Satellite</span> Assembly, Integration and Testing Center officially went into operation on November 26, comprising a <span class="kw" style="color:#dc2626;font-weight:700;" title="satellite / 卫星 / 高级">satellite</span> flexible production line and a testing center to provide one-stop technical services from <span class="kw" style="color:#dc2626;font-weight:700;" title="satellite / 卫星 / 高级">satellite</span> development to pre-launch testing for <span class="kw" style="color:#dc2626;font-weight:700;" title="commercial space / 商业航天 / 高级">commercial space</span> enterprises.</div>
+    <div class="zh-text">雄安<span class="kw" style="color:#dc2626;font-weight:700;" title="satellite / 卫星 / 高级">卫星</span>总装、集成与测试中心11月26日正式投入运行，由<span class="kw" style="color:#dc2626;font-weight:700;" title="satellite / 卫星 / 高级">卫星</span>柔性产线和测试中心组成，可为 commercial space（<span class="kw" style="color:#dc2626;font-weight:700;" title="commercial space / 商业航天 / 高级">商业航天</span>）企业提供从<span class="kw" style="color:#dc2626;font-weight:700;" title="satellite / 卫星 / 高级">卫星</span>研发试制到发射前测试的一站式技术服务，降低企业研发成本、提高研制效率。</div>
+    <div class="source-link"><a href="https://tv.cctv.com/2026/11/26/VIDEWLsFbFF4cgrToXih7bVk261126.shtml" target="_blank" rel="noopener">🔗 来源链接</a></div>
+  </div>
+
+  <div class="news-card" data-search="中国 能源 China's first inter-provincial and intra-provincial joint green electricity transaction was concluded at the Beijing Electricity Trading Center on November 26, allowing power users to purchase green power both inside and outside their province through a single declaration, covering 10 provinces and regions in northwest and east China. 国家电网消息，中国首笔省间省内 green electricity（绿色电力）联合交易11月26日在北京电力交易中心达成，电力用户通过一次申报即可同时购买省内和省外绿电，交易范围涵盖西北、华东10个省区市。">
+    <div class="tags">
+      <span class="tag tag-country">🇨🇳 中国</span>
+      <span class="tag tag-category">能源</span>
+    </div>
+    <div class="en-text">China's first inter-provincial and intra-provincial joint <span class="kw" style="color:#dc2626;font-weight:700;" title="green electricity / 绿色电力 / 高级">green electricity</span> transaction was concluded at the Beijing <span class="kw" style="color:#dc2626;font-weight:700;" title="electricity / 电力 / 高级">Electricity</span> Trading Center on November 26, allowing power users to purchase green power both inside and outside their province through a single declaration, covering 10 provinces and regions in northwest and east China.</div>
+    <div class="zh-text">国家电网消息，中国首笔省间省内 green electricity（<span class="kw" style="color:#dc2626;font-weight:700;" title="green electricity / 绿色电力 / 高级">绿色电力</span>）联合交易11月26日在北京<span class="kw" style="color:#dc2626;font-weight:700;" title="electricity / 电力 / 高级">电力</span>交易中心达成，<span class="kw" style="color:#dc2626;font-weight:700;" title="electricity / 电力 / 高级">电力</span>用户通过一次申报即可同时购买省内和省外绿电，交易范围涵盖西北、华东10个省区市。</div>
+    <div class="source-link"><a href="https://tv.cctv.com/2026/11/26/VIDEWLsFbFF4cgrToXih7bVk261126.shtml" target="_blank" rel="noopener">🔗 来源链接</a></div>
+  </div>
+
+  <div class="news-card" data-search="中国 医疗 China's National Healthcare Security Administration launched a continuous medication management function on the national unified medical insurance information platform, helping insured patients conveniently check their medication and purchase records, with coverage extending to all designated medical institutions and pharmacies nationwide. 国家医疗保障局依托全国统一医保信息平台上线连续用药管理（medication management）功能，帮助参保人便捷查询个人用药和购药记录，范围覆盖全国所有定点 medical institutions（医疗机构）和定点零售药店。">
+    <div class="tags">
+      <span class="tag tag-country">🇨🇳 中国</span>
+      <span class="tag tag-category">医疗</span>
+    </div>
+    <div class="en-text">China's National Healthcare Security Administration launched a continuous medication management function on the national unified medical insurance information platform, helping insured patients conveniently check their medication and purchase records, with coverage extending to all designated <span class="kw" style="color:#dc2626;font-weight:700;" title="medical institutions / 医疗机构 / 高级">medical institutions</span> and pharmacies nationwide.</div>
+    <div class="zh-text">国家医疗保障局依托全国统一医保信息平台上线连续用药管理（medication management）功能，帮助参保人便捷查询个人用药和购药记录，范围覆盖全国所有定点 medical institutions（<span class="kw" style="color:#dc2626;font-weight:700;" title="medical institutions / 医疗机构 / 高级">医疗机构</span>）和定点零售药店。</div>
+    <div class="source-link"><a href="https://tv.cctv.com/2026/11/26/VIDEWLsFbFF4cgrToXih7bVk261126.shtml" target="_blank" rel="noopener">🔗 来源链接</a></div>
+  </div>
+
+  <div class="news-card" data-search="中国 科技 China released an implementation plan for building a new-generation communication network, accelerating advanced network infrastructure construction to support the digital economy, as the country also speeds up a special campaign to integrate artificial intelligence with manufacturing. 中国发布《新一代通信网建设实施方案》，加快构建新型 communication network（通信网络）基础设施以支撑数字经济，同时加速推进人工智能（AI Artificial Intelligence）与制造深度融合的专项行动。">
+    <div class="tags">
+      <span class="tag tag-country">🇨🇳 中国</span>
+      <span class="tag tag-category">科技</span>
+    </div>
+    <div class="en-text">China released an implementation plan for building a new-generation <span class="kw" style="color:#dc2626;font-weight:700;" title="communication network / 通信网络 / 高级">communication network</span>, accelerating advanced network infrastructure construction to support the digital economy, as the country also speeds up a special campaign to integrate <span class="kw" style="color:#dc2626;font-weight:700;" title="artificial intelligence / 人工智能 / 高级">artificial intelligence</span> with manufacturing.</div>
+    <div class="zh-text">中国发布《新一代通信网建设实施方案》，加快构建新型 communication network（<span class="kw" style="color:#dc2626;font-weight:700;" title="communication network / 通信网络 / 高级">通信网络</span>）基础设施以支撑数字经济，同时加速推进<span class="kw" style="color:#dc2626;font-weight:700;" title="artificial intelligence / 人工智能 / 高级">人工智能</span>（AI Artificial Intelligence）与制造深度融合的专项行动。</div>
+    <div class="source-link"><a href="https://tv.cctv.com/2026/11/26/VIDEGZxFVUyCaW5WFhNcfVPP261126.shtml" target="_blank" rel="noopener">🔗 来源链接</a></div>
+  </div>
+
+  <div class="news-card" data-search="中国 旅游 The Shengle International Airport in Hohhot, Inner Mongolia, officially opened on November 26 as Inner Mongolia's first 4F-class international airport capable of handling 28 million passengers annually, while the former Baita airport closed the same day, further opening the region's northern aviation corridor. 内蒙古呼和浩特盛乐国际机场11月26日正式通航，是内蒙古首座4F级 international airport（国际机场），可满足年旅客吞吐量2800万人次需求，原白塔国际机场同步关闭，进一步拓宽向北开放航空通道。">
+    <div class="tags">
+      <span class="tag tag-country">🇨🇳 中国</span>
+      <span class="tag tag-category">旅游</span>
+    </div>
+    <div class="en-text">The Shengle <span class="kw" style="color:#dc2626;font-weight:700;" title="international airport / 国际机场 / 高级">International Airport</span> in Hohhot, Inner Mongolia, officially opened on November 26 as Inner Mongolia's first 4F-class <span class="kw" style="color:#dc2626;font-weight:700;" title="international airport / 国际机场 / 高级">international airport</span> capable of handling 28 million passengers annually, while the former Baita airport closed the same day, further opening the region's northern aviation corridor.</div>
+    <div class="zh-text">内蒙古呼和浩特盛乐<span class="kw" style="color:#dc2626;font-weight:700;" title="international airport / 国际机场 / 高级">国际机场</span>11月26日正式通航，是内蒙古首座4F级 international airport（<span class="kw" style="color:#dc2626;font-weight:700;" title="international airport / 国际机场 / 高级">国际机场</span>），可满足年旅客吞吐量2800万人次需求，原白塔<span class="kw" style="color:#dc2626;font-weight:700;" title="international airport / 国际机场 / 高级">国际机场</span>同步关闭，进一步拓宽向北开放航空通道。</div>
+    <div class="source-link"><a href="https://tv.cctv.com/2026/11/26/VIDEWLsFbFF4cgrToXih7bVk261126.shtml" target="_blank" rel="noopener">🔗 来源链接</a></div>
+  </div>
+</div>
+<div class="country-section" data-search="德国">
+  <div class="country-header">
+    <span>🇩🇪 德国</span>
+    <span style="font-size:12px;color:var(--text-secondary);font-weight:400">1 条</span>
+  </div>
+
+  <div class="news-card" data-search="德国 经济 European Union leaders failed to reach consensus after more than 12 hours of talks on the bloc's next seven-year budget and a new 49-billion-dollar loan for Ukraine at a special summit in Brussels on November 26, with German Chancellor Friedrich Merz saying leaders will try to hammer out a deal at a two-day summit starting December 17 and repeating that all 27 member states should contribute to aid for Ukraine. 11月26日欧盟特别峰会（EU summit）就未来七年期预算及向乌克兰提供490亿美元贷款磋商逾12小时后仍未达成一致，德国总理默茨表示各国领导人将力争在12月17日开始的为期两天的峰会上敲定协议，并重申全部27个成员国均应为援乌出资。">
+    <div class="tags">
+      <span class="tag tag-country">🇩🇪 德国</span>
+      <span class="tag tag-category">经济</span>
+    </div>
+    <div class="en-text">European Union leaders failed to reach consensus after more than 12 hours of talks on the bloc's next seven-year <span class="kw" style="color:#dc2626;font-weight:700;" title="budget / 预算 / 高级">budget</span> and a new 49-billion-dollar loan for Ukraine at a special summit in Brussels on November 26, with German Chancellor Friedrich Merz saying leaders will try to hammer out a deal at a two-day summit starting December 17 and repeating that all 27 member states should contribute to aid for Ukraine.</div>
+    <div class="zh-text">11月26日欧盟特别峰会（EU summit）就未来七年期<span class="kw" style="color:#dc2626;font-weight:700;" title="budget / 预算 / 高级">预算</span>及向乌克兰提供490亿美元贷款磋商逾12小时后仍未达成一致，德国总理默茨表示各国领导人将力争在12月17日开始的为期两天的峰会上敲定协议，并重申全部27个成员国均应为援乌出资。</div>
+    <div class="source-link"><a href="https://www.straitstimes.com/world/europe/eu-leaders-aim-for-budget-deal-before-the-end-of-the-year-merz-says" target="_blank" rel="noopener">🔗 来源链接</a></div>
+  </div>
+</div>
+<div class="country-section" data-search="西班牙">
+  <div class="country-header">
+    <span>🇪🇸 西班牙</span>
+    <span style="font-size:12px;color:var(--text-secondary);font-weight:400">1 条</span>
+  </div>
+
+  <div class="news-card" data-search="西班牙 社会 One of Spain's islands has been placed under a level-two state of emergency due to a surge of irregular migration, according to CCTV's international news brief on November 26, as local authorities struggle to cope with the continued arrival of migrant boats. 据中央广播电视总台11月26日报道，西班牙一座岛屿因非法移民（irregular migration）激进入岛而进入二级紧急状态（state of emergency），当地政府难以应对移民船只持续抵岸带来的压力。">
+    <div class="tags">
+      <span class="tag tag-country">🇪🇸 西班牙</span>
+      <span class="tag tag-category">社会</span>
+    </div>
+    <div class="en-text">One of Spain's islands has been placed under a level-two <span class="kw" style="color:#dc2626;font-weight:700;" title="state of emergency / 进入二级紧急状态 / 高级">state of emergency</span> due to a surge of <span class="kw" style="color:#dc2626;font-weight:700;" title="irregular migration / 西班牙一座岛屿因非法移民 / 高级">irregular migration</span>, according to CCTV's international news brief on November 26, as local authorities struggle to cope with the continued arrival of migrant boats.</div>
+    <div class="zh-text">据中央广播电视总台11月26日报道，<span class="kw" style="color:#dc2626;font-weight:700;" title="irregular migration / 西班牙一座岛屿因非法移民 / 高级">西班牙一座岛屿因非法移民</span>（irregular migration）激进入岛而<span class="kw" style="color:#dc2626;font-weight:700;" title="state of emergency / 进入二级紧急状态 / 高级">进入二级紧急状态</span>（state of emergency），当地政府难以应对移民船只持续抵岸带来的压力。</div>
+    <div class="source-link"><a href="https://tv.cctv.com/2026/11/26/VIDEGZxFVUyCaW5WFhNcfVPP261126.shtml" target="_blank" rel="noopener">🔗 来源链接</a></div>
+  </div>
+</div>
+<div class="country-section" data-search="法国">
+  <div class="country-header">
+    <span>🇫🇷 法国</span>
+    <span style="font-size:12px;color:var(--text-secondary);font-weight:400">2 条</span>
+  </div>
+
+  <div class="news-card" data-search="法国 经济 French President Emmanuel Macron said France will not accept even a one-euro cut in agricultural subsidies under the EU's next long-term budget, warning before the Brussels summit on November 26 that he could postpone negotiations until after the French presidential election if no deal is reached in December. 法国总统马克龙表示，法国不会接受在欧盟下一期长期预算中削减哪怕一欧元的 agricultural subsidies（农业补贴），并威胁若12月无法达成协议将把谈判推迟至法国大选之后；他在11月26日布鲁塞尔峰会前重申，共同农业政策资金是法国的首要目标。">
+    <div class="tags">
+      <span class="tag tag-country">🇫🇷 法国</span>
+      <span class="tag tag-category">经济</span>
+    </div>
+    <div class="en-text">French President Emmanuel Macron said France will not accept even a one-euro cut in <span class="kw" style="color:#dc2626;font-weight:700;" title="agricultural subsidies / 农业补贴 / 高级">agricultural subsidies</span> under the EU's next long-term <span class="kw" style="color:#dc2626;font-weight:700;" title="budget / 预算 / 高级">budget</span>, warning before the Brussels summit on November 26 that he could postpone negotiations until after the French presidential election if no deal is reached in December.</div>
+    <div class="zh-text">法国总统马克龙表示，法国不会接受在欧盟下一期长期<span class="kw" style="color:#dc2626;font-weight:700;" title="budget / 预算 / 高级">预算</span>中削减哪怕一欧元的 agricultural subsidies（<span class="kw" style="color:#dc2626;font-weight:700;" title="agricultural subsidies / 农业补贴 / 高级">农业补贴</span>），并威胁若12月无法达成协议将把谈判推迟至法国大选之后；他在11月26日布鲁塞尔峰会前重申，共同农业政策资金是法国的首要目标。</div>
+    <div class="source-link"><a href="https://ckxxapp.ckxx.net/pages/2026/11/26/7ae00c5885cc495a93cb2d6f41b59395.html" target="_blank" rel="noopener">🔗 来源链接</a></div>
+  </div>
+
+  <div class="news-card" data-search="法国 能源 France's state utility EDF expects to free up several billion euros after the government issued a new decree in mid-November lowering the coverage threshold for future nuclear facility decommissioning funds from 120 percent to 100 percent, allowing the operator to reallocate previously reserved dedicated assets. 据媒体援引法国电力（EDF Electricite de France）内部消息报道，法国政府11月中旬发布核电融资新法令，将未来核设施退役（decommissioning）资金覆盖率门槛由120%下调至100%，法国电力预计可额外腾出数十亿欧元并重新调配此前预留的专项资产。">
+    <div class="tags">
+      <span class="tag tag-country">🇫🇷 法国</span>
+      <span class="tag tag-category">能源</span>
+    </div>
+    <div class="en-text">France's state utility <span class="kw" style="color:#2563eb;font-weight:700;" title="EDF / 据媒体援引法国电力 / 中级">EDF</span> expects to free up several billion euros after the government issued a new decree in mid-November lowering the coverage threshold for future <span class="kw" style="color:#dc2626;font-weight:700;" title="nuclear / 核 / 高级">nuclear</span> facility <span class="kw" style="color:#dc2626;font-weight:700;" title="decommissioning / 未来核设施退役 / 高级">decommissioning</span> funds from 120 percent to 100 percent, allowing the operator to reallocate previously reserved dedicated assets.</div>
+    <div class="zh-text"><span class="kw" style="color:#2563eb;font-weight:700;" title="EDF / 据媒体援引法国电力 / 中级">据媒体援引法国电力</span>（EDF Electricite de France）内部消息报道，法国政府11月中旬发布<span class="kw" style="color:#dc2626;font-weight:700;" title="nuclear / 核 / 高级">核</span>电融资新法令，将<span class="kw" style="color:#dc2626;font-weight:700;" title="decommissioning / 未来核设施退役 / 高级">未来核设施退役</span>（decommissioning）资金覆盖率门槛由120%下调至100%，法国<span class="kw" style="color:#dc2626;font-weight:700;" title="electricity / 电力 / 高级">电力</span>预计可额外腾出数十亿欧元并重新调配此前预留的专项资产。</div>
+    <div class="source-link"><a href="https://www.gelonghui.com/live/2780855" target="_blank" rel="noopener">🔗 来源链接</a></div>
+  </div>
+</div>
+<div class="country-section" data-search="英国">
+  <div class="country-header">
+    <span>🇬🇧 英国</span>
+    <span style="font-size:12px;color:var(--text-secondary);font-weight:400">2 条</span>
+  </div>
+
+  <div class="news-card" data-search="英国 社会 London Underground drivers kicked off the first of eight days of winter strikes on November 26, disrupting tube services across the capital as the long-running pay dispute between transport unions and operators shows no sign of resolution. 伦敦地铁（London Underground）司机11月26日开启冬季八天 strike（罢工）中的首轮行动，导致伦敦地铁服务大面积中断，工会与运营方之间旷日持久的薪酬争端仍无化解迹象。">
+    <div class="tags">
+      <span class="tag tag-country">🇬🇧 英国</span>
+      <span class="tag tag-category">社会</span>
+    </div>
+    <div class="en-text"><span class="kw" style="color:#dc2626;font-weight:700;" title="London Underground / 伦敦地铁 / 高级">London Underground</span> drivers kicked off the first of eight days of winter <span class="kw" style="color:#dc2626;font-weight:700;" title="strike / 罢工 / 高级">strikes</span> on November 26, disrupting tube services across the capital as the long-running pay dispute between transport unions and operators shows no sign of resolution.</div>
+    <div class="zh-text"><span class="kw" style="color:#dc2626;font-weight:700;" title="London Underground / 伦敦地铁 / 高级">伦敦地铁</span>（London Underground）司机11月26日开启冬季八天 strike（<span class="kw" style="color:#dc2626;font-weight:700;" title="strike / 罢工 / 高级">罢工</span>）中的首轮行动，导致<span class="kw" style="color:#dc2626;font-weight:700;" title="London Underground / 伦敦地铁 / 高级">伦敦地铁</span>服务大面积中断，工会与运营方之间旷日持久的薪酬争端仍无化解迹象。</div>
+    <div class="source-link"><a href="https://www.usnews.com/news/world?page=3" target="_blank" rel="noopener">🔗 来源链接</a></div>
+  </div>
+
+  <div class="news-card" data-search="英国 地缘政治 Britain's Ministry of Defence has sent letters to about 100,000 strategic reserve personnel asking them to prepare for possible wartime call-up, Defence Secretary John Healey said, the first such action by the UK since the end of the Cold War. 英国国防大臣斯特里廷表示，英国国防部已向约10万名 strategic reserve（战略预备役）人员致信，要求他们为战时可能被征召重新服役做好准备，这是冷战结束以来英国首次采取此类行动。">
+    <div class="tags">
+      <span class="tag tag-country">🇬🇧 英国</span>
+      <span class="tag tag-category">地缘政治</span>
+    </div>
+    <div class="en-text">Britain's Ministry of Defence has sent letters to about 100,000 <span class="kw" style="color:#dc2626;font-weight:700;" title="strategic reserve / 战略预备役 / 高级">strategic reserve</span> personnel asking them to prepare for possible wartime call-up, Defence Secretary John Healey said, the first such action by the UK since the end of the Cold War.</div>
+    <div class="zh-text">英国国防大臣斯特里廷表示，英国国防部已向约10万名 strategic reserve（<span class="kw" style="color:#dc2626;font-weight:700;" title="strategic reserve / 战略预备役 / 高级">战略预备役</span>）人员致信，要求他们为战时可能被征召重新服役做好准备，这是冷战结束以来英国首次采取此类行动。</div>
+    <div class="source-link"><a href="https://cn.chinadaily.com.cn/5b753f9fa310030f813cf408/5bd54ba2bt%20%E6%90%9C%E7%B4%A2,%E8%87%B4%E6%88%91%E4%BB%AC%E5%8D%95%E7%BA%AF%E7%9A%84%E5%B0%8F%E7%BE%8E%E5%A5%BD%20%E7%94%B5%E8%A7%86%E5%89%A7,%E6%88%90%E7%89%88%E4%BA%BA%E6%80%A7%E8%A7%86%E9%A2%91APP%E4%B8%8B%E8%BD%BD,av%E5%9C%A8%E7%BA%BF,%E5%B0%91%E5%B9%B4%E6%AD%8C%E8%A1%8Ca3101a87ca8ff5ee/5bd54bdea3101a87ca8ff5f0" target="_blank" rel="noopener">🔗 来源链接</a></div>
+  </div>
+</div>
+<div class="country-section" data-search="印度">
+  <div class="country-header">
+    <span>🇮🇳 印度</span>
+    <span style="font-size:12px;color:var(--text-secondary);font-weight:400">3 条</span>
+  </div>
+
+  <div class="news-card" data-search="印度 经济 The United States plans to impose tariffs of up to 25 percent on Indian imports under its Section 301 capacity investigation, though the rate could fall to 17 percent if a trade deal is reached through negotiations, with key export sectors such as pharmaceuticals granted exemptions limiting the real negative impact on Indian exporters. 根据美国301条款（Section 301）产能调查结果，美国拟对印度进口商品加征最高25%的 tariff（关税），若双方通过谈判达成贸易协议税率可能降至17%，制药等印度主要出口行业获得豁免，对印度出口商的实际负面影响有限。">
+    <div class="tags">
+      <span class="tag tag-country">🇮🇳 印度</span>
+      <span class="tag tag-category">经济</span>
+    </div>
+    <div class="en-text">The United States plans to impose <span class="kw" style="color:#dc2626;font-weight:700;" title="tariff / 经济体加征关税 / 高级">tariffs</span> of up to 25 percent on Indian imports under its <span class="kw" style="color:#dc2626;font-weight:700;" title="Section 301 / 条款 / 高级">Section 301</span> capacity investigation, though the rate could fall to 17 percent if a trade deal is reached through negotiations, with key <span class="kw" style="color:#dc2626;font-weight:700;" title="export / 出口 / 高级">export</span> sectors such as pharmaceuticals granted exemptions limiting the real negative impact on Indian exporters.</div>
+    <div class="zh-text">根据美国301<span class="kw" style="color:#dc2626;font-weight:700;" title="Section 301 / 条款 / 高级">条款</span>（Section 301）产能<span class="kw" style="color:#dc2626;font-weight:700;" title="Section 301 investigation / 调查 / 高级">调查</span>结果，美国拟对印度进口商品加征最高25%的 tariff（<span class="kw" style="color:#dc2626;font-weight:700;" title="tariff / 关税 / 高级">关税</span>），若双方通过谈判达成贸易协议税率可能降至17%，制药等印度主要<span class="kw" style="color:#dc2626;font-weight:700;" title="export / 出口 / 高级">出口</span>行业获得豁免，对印度<span class="kw" style="color:#dc2626;font-weight:700;" title="export / 出口 / 高级">出口</span>商的实际负面影响有限。</div>
+    <div class="source-link"><a href="https://news.qq.com/rain/a/20261126A0BK2M00" target="_blank" rel="noopener">🔗 来源链接</a></div>
+  </div>
+
+  <div class="news-card" data-search="印度 金融科技 Indian digital payments giant PhonePe has resumed talks with investment banks for its initial public offering, targeting a valuation of 12 to 14 billion US dollars, according to the November 26 India news roundup. 据11月26日新闻汇总，印度数字支付（digital payments）巨头PhonePe重新与投行展开首次公开募股（IPO Initial Public Offering）谈判，目标估值120亿至140亿美元。">
+    <div class="tags">
+      <span class="tag tag-country">🇮🇳 印度</span>
+      <span class="tag tag-category">金融科技</span>
+    </div>
+    <div class="en-text">Indian <span class="kw" style="color:#dc2626;font-weight:700;" title="digital payments / 数字支付 / 高级">digital payments</span> giant PhonePe has resumed talks with <span class="kw" style="color:#dc2626;font-weight:700;" title="investment / 投资 / 高级">investment</span> banks for its initial public offering, targeting a valuation of 12 to 14 billion US dollars, according to the November 26 India news roundup.</div>
+    <div class="zh-text">据11月26日新闻汇总，印度<span class="kw" style="color:#dc2626;font-weight:700;" title="digital payments / 数字支付 / 高级">数字支付</span>（digital payments）巨头PhonePe重新与投行展开首次公开募股（IPO Initial Public Offering）谈判，目标估值120亿至140亿美元。</div>
+    <div class="source-link"><a href="https://news.qq.com/rain/a/20261126A0BK2M00" target="_blank" rel="noopener">🔗 来源链接</a></div>
+  </div>
+
+  <div class="news-card" data-search="印度 科技 India launched its homegrown Chariot-1 artificial intelligence foundation models on November 26, a milestone for the country's push to build sovereign AI capabilities and reduce dependence on foreign AI platforms. 印度11月26日发布本土研发的 Chariot-1 人工智能（AI Artificial Intelligence）foundation models（基础模型），这是印度打造自主AI能力、减少对外国AI平台依赖的重要一步。">
+    <div class="tags">
+      <span class="tag tag-country">🇮🇳 印度</span>
+      <span class="tag tag-category">科技</span>
+    </div>
+    <div class="en-text">India launched its homegrown Chariot-1 <span class="kw" style="color:#dc2626;font-weight:700;" title="artificial intelligence / 人工智能 / 高级">artificial intelligence</span> foundation models on November 26, a milestone for the country's push to build sovereign <span class="kw" style="color:#2563eb;font-weight:700;" title="AI / 人工智能 / 中级">AI</span> capabilities and reduce dependence on foreign <span class="kw" style="color:#2563eb;font-weight:700;" title="AI / 人工智能 / 中级">AI</span> platforms.</div>
+    <div class="zh-text">印度11月26日发布本土研发的 Chariot-1 <span class="kw" style="color:#dc2626;font-weight:700;" title="artificial intelligence / 人工智能 / 高级">人工智能</span>（AI Artificial Intelligence）foundation models（<span class="kw" style="color:#dc2626;font-weight:700;" title="Intelligence foundation models / 基础模型 / 高级">基础模型</span>），这是印度打造自主AI能力、减少对外国AI平台依赖的重要一步。</div>
+    <div class="source-link"><a href="https://dataconomy.com/" target="_blank" rel="noopener">🔗 来源链接</a></div>
+  </div>
+</div>
+<div class="country-section" data-search="意大利">
+  <div class="country-header">
+    <span>🇮🇹 意大利</span>
+    <span style="font-size:12px;color:var(--text-secondary);font-weight:400">1 条</span>
+  </div>
+
+  <div class="news-card" data-search="意大利 地缘政治 Italy's Foreign Ministry confirmed on November 26 that two Italian technicians working for a subsidiary of German defence firm Rheinmetall were killed in an attack on a Kuwaiti military air-defence facility where they were maintaining radar antennas, with Deputy Prime Minister and Foreign Minister Antonio Tajani saying several drones from Iran struck the site. 意大利外交部26日证实，两名德国军工企业莱茵金属（Rheinmetall）旗下意大利公司的技术人员在为科威特军方防空设施维护 radar（雷达）探测天线时遇袭身亡，副总理兼外长塔亚尼表示，数架来自伊朗的无人机袭击了该军事设施。">
+    <div class="tags">
+      <span class="tag tag-country">🇮🇹 意大利</span>
+      <span class="tag tag-category">地缘政治</span>
+    </div>
+    <div class="en-text">Italy's Foreign Ministry confirmed on November 26 that two Italian technicians working for a subsidiary of German defence firm <span class="kw" style="color:#dc2626;font-weight:700;" title="Rheinmetall / 德国军工企业莱茵金属 / 高级">Rheinmetall</span> were killed in an attack on a Kuwaiti military air-defence facility where they were maintaining <span class="kw" style="color:#dc2626;font-weight:700;" title="radar / 雷达 / 高级">radar</span> antennas, with Deputy Prime Minister and Foreign Minister Antonio Tajani saying several <span class="kw" style="color:#dc2626;font-weight:700;" title="drone / 无人机 / 高级">drones</span> from Iran struck the site.</div>
+    <div class="zh-text">意大利外交部26日证实，两名<span class="kw" style="color:#dc2626;font-weight:700;" title="Rheinmetall / 德国军工企业莱茵金属 / 高级">德国军工企业莱茵金属</span>（Rheinmetall）旗下意大利公司的技术人员在为科威特军方防空设施维护 radar（<span class="kw" style="color:#dc2626;font-weight:700;" title="radar / 雷达 / 高级">雷达</span>）探测天线时遇袭身亡，副总理兼外长塔亚尼表示，数架来自伊朗的<span class="kw" style="color:#dc2626;font-weight:700;" title="drone / 无人机 / 高级">无人机</span>袭击了该军事设施。</div>
+    <div class="source-link"><a href="http://zwxx-zg.cnfin.com/xhyw/" target="_blank" rel="noopener">🔗 来源链接</a></div>
+  </div>
+</div>
+<div class="country-section" data-search="日本">
+  <div class="country-header">
+    <span>🇯🇵 日本</span>
+    <span style="font-size:12px;color:var(--text-secondary);font-weight:400">2 条</span>
+  </div>
+
+  <div class="news-card" data-search="日本 经济 Japan's core consumer price index rose 3.5 percent in October from a year earlier, the highest since September 2023, reinforcing market expectations that the Bank of Japan will raise interest rates at its December 18 policy meeting, with investors betting about a 70 percent probability of a hike. 日本10月剔除生鲜食品的核心消费者价格指数（CPI Consumer Price Index）同比上涨3.5%，创2023年9月以来新高，为日本银行（Bank of Japan）再次加息提供了依据，市场普遍押注其在12月18日政策会议上加息的概率约为70%。">
+    <div class="tags">
+      <span class="tag tag-country">🇯🇵 日本</span>
+      <span class="tag tag-category">经济</span>
+    </div>
+    <div class="en-text">Japan's core consumer price index rose 3.5 percent in October from a year earlier, the highest since September 2023, reinforcing market expectations that the <span class="kw" style="color:#dc2626;font-weight:700;" title="Bank of Japan / 本银行 / 高级">Bank of Japan</span> will raise interest rates at its December 18 policy meeting, with investors betting about a 70 percent probability of a hike.</div>
+    <div class="zh-text">日本10月剔除生鲜食品的<span class="kw" style="color:#dc2626;font-weight:700;" title="nuclear / 核 / 高级">核</span>心消费者价格指数（CPI Consumer Price Index）同比上涨3.5%，创2023年9月以来新高，为日<span class="kw" style="color:#dc2626;font-weight:700;" title="Bank of Japan / 本银行 / 高级">本银行</span>（Bank of Japan）再次加息提供了依据，市场普遍押注其在12月18日政策会议上加息的概率约为70%。</div>
+    <div class="source-link"><a href="https://www.sfccn.com/2026/11-26/1OMDE0MDRfMjMxNzc1OQ.html" target="_blank" rel="noopener">🔗 来源链接</a></div>
+  </div>
+
+  <div class="news-card" data-search="日本 科技 Japanese memory chip maker Kioxia surged 14.5 percent on November 26 after news of an SSD collaboration with Nvidia, leading a broad rally in Japanese semiconductor and AI hardware stocks including SoftBank Group and Advantest. 受与英伟达（Nvidia）合作开发 SSD（固态硬盘）消息提振，日本 memory chip（存储芯片）厂商铠侠11月26日股价大涨14.5%，带动软银集团、爱德万测试等日本半导体与AI硬件股集体走高。">
+    <div class="tags">
+      <span class="tag tag-country">🇯🇵 日本</span>
+      <span class="tag tag-category">科技</span>
+    </div>
+    <div class="en-text">Japanese <span class="kw" style="color:#dc2626;font-weight:700;" title="memory chip / 存储芯片 / 高级">memory chip</span> maker Kioxia surged 14.5 percent on November 26 after news of an <span class="kw" style="color:#2563eb;font-weight:700;" title="SSD / 固态硬盘 / 中级">SSD</span> collaboration with <span class="kw" style="color:#dc2626;font-weight:700;" title="Nvidia / 英伟达 / 高级">Nvidia</span>, leading a broad rally in Japanese semiconductor and <span class="kw" style="color:#2563eb;font-weight:700;" title="AI / 人工智能 / 中级">AI</span> hardware stocks including SoftBank Group and Advantest.</div>
+    <div class="zh-text">受与<span class="kw" style="color:#dc2626;font-weight:700;" title="Nvidia / 英伟达 / 高级">英伟达</span>（Nvidia）合作开发 SSD（<span class="kw" style="color:#2563eb;font-weight:700;" title="SSD / 固态硬盘 / 中级">固态硬盘</span>）消息提振，日本 memory chip（<span class="kw" style="color:#dc2626;font-weight:700;" title="memory chip / 存储芯片 / 高级">存储芯片</span>）厂商铠侠11月26日股价大涨14.5%，带动软银集团、爱德万测试等日本半导体与AI硬件股集体走高。</div>
+    <div class="source-link"><a href="https://dataconomy.com/" target="_blank" rel="noopener">🔗 来源链接</a></div>
+  </div>
+</div>
+<div class="country-section" data-search="韩国">
+  <div class="country-header">
+    <span>🇰🇷 韩国</span>
+    <span style="font-size:12px;color:var(--text-secondary);font-weight:400">2 条</span>
+  </div>
+
+  <div class="news-card" data-search="韩国 经济 The South Korean government is seeking to expand its 10.76 trillion won securities market stabilization fund, with the Korea Development Bank surveying 25 financial institutions on their capacity for additional contributions, as authorities move to calm volatility in a market shaken by global AI-driven selling. 韩国政府正寻求扩大规模10.76万亿韩元的证券市场稳定基金（market stabilization fund），韩国产业银行已向25家金融机构摸底追加出资能力，以平抑受全球AI抛售冲击的市场 volatility（波动）。">
+    <div class="tags">
+      <span class="tag tag-country">🇰🇷 韩国</span>
+      <span class="tag tag-category">经济</span>
+    </div>
+    <div class="en-text">The South Korean government is seeking to expand its 10.76 trillion won securities <span class="kw" style="color:#dc2626;font-weight:700;" title="market stabilization fund / 证券市场稳定基金 / 高级">market stabilization fund</span>, with the Korea Development Bank surveying 25 financial institutions on their capacity for additional contributions, as authorities move to calm <span class="kw" style="color:#dc2626;font-weight:700;" title="volatility / 波动 / 高级">volatility</span> in a market shaken by global <span class="kw" style="color:#2563eb;font-weight:700;" title="AI / 人工智能 / 中级">AI</span>-driven selling.</div>
+    <div class="zh-text">韩国政府正寻求扩大规模10.76万亿韩元的<span class="kw" style="color:#dc2626;font-weight:700;" title="market stabilization fund / 证券市场稳定基金 / 高级">证券市场稳定基金</span>（market stabilization fund），韩国产业银行已向25家金融机构摸底追加出资能力，以平抑受全球AI抛售冲击的市场 volatility（<span class="kw" style="color:#dc2626;font-weight:700;" title="volatility / 波动 / 高级">波动</span>）。</div>
+    <div class="source-link"><a href="https://www.sfccn.com/2026/11-26/1OMDE0MDRfMjMxNzc1OQ.html" target="_blank" rel="noopener">🔗 来源链接</a></div>
+  </div>
+
+  <div class="news-card" data-search="韩国 科技 South Korea's memory giants are racing ahead in the storage supercycle, with Samsung Electronics and SK Hynix planning to mass produce and ship 8-layer HBM4 chips supplying Nvidia around the second quarter of 2027, helping drive a broad rally in Korean chip stocks on November 26. 在存储超级周期（storage supercycle）中韩国存储巨头加速布局，三星电子和SK海力士计划于2027年第二季度前后量产出货供应英伟达的8层 HBM（高带宽存储器 High Bandwidth Memory）4芯片，推动11月26日韩国芯片股集体上涨。">
+    <div class="tags">
+      <span class="tag tag-country">🇰🇷 韩国</span>
+      <span class="tag tag-category">科技</span>
+    </div>
+    <div class="en-text">South Korea's memory giants are racing ahead in the <span class="kw" style="color:#dc2626;font-weight:700;" title="storage supercycle / 级周期 / 高级">storage supercycle</span>, with Samsung Electronics and SK Hynix planning to mass produce and ship 8-layer HBM4 <span class="kw" style="color:#2563eb;font-weight:700;" title="chip / 芯片 / 中级">chips</span> supplying <span class="kw" style="color:#dc2626;font-weight:700;" title="Nvidia / 英伟达 / 高级">Nvidia</span> around the second quarter of 2027, helping drive a broad rally in Korean <span class="kw" style="color:#2563eb;font-weight:700;" title="chip / 芯片 / 中级">chip</span> stocks on November 26.</div>
+    <div class="zh-text">在存储超<span class="kw" style="color:#dc2626;font-weight:700;" title="storage supercycle / 级周期 / 高级">级周期</span>（storage supercycle）中韩国存储巨头加速布局，三星电子和SK海力士计划于2027年第二季度前后量产出货供应<span class="kw" style="color:#dc2626;font-weight:700;" title="Nvidia / 英伟达 / 高级">英伟达</span>的8层 HBM（高带宽存储器 High Bandwidth Memory）4<span class="kw" style="color:#2563eb;font-weight:700;" title="chip / 芯片 / 中级">芯片</span>，推动11月26日韩国<span class="kw" style="color:#2563eb;font-weight:700;" title="chip / 芯片 / 中级">芯片</span>股集体上涨。</div>
+    <div class="source-link"><a href="https://military.china.com/news/13004177/20261127/49911641_all.html" target="_blank" rel="noopener">🔗 来源链接</a></div>
+  </div>
+</div>
+<div class="country-section" data-search="墨西哥">
+  <div class="country-header">
+    <span>🇲🇽 墨西哥</span>
+    <span style="font-size:12px;color:var(--text-secondary);font-weight:400">3 条</span>
+  </div>
+
+  <div class="news-card" data-search="墨西哥 医疗 The Leon Zoo in Guanajuato, Mexico, temporarily closed this week after an outbreak of avian influenza killed several birds, a wild cat and a spider monkey, while 15 workers developed flu-like symptoms, Mexican media reported on November 26. 据墨西哥媒体报道，墨西哥瓜纳华托州莱昂动物园（Leon Zoo）本周因 avian influenza（禽流感）疫情暂时关闭，疫情已致多只鸟类、一只野生猫科动物和一只蜘蛛猴死亡，另有15名工作人员出现流感样症状。">
+    <div class="tags">
+      <span class="tag tag-country">🇲🇽 墨西哥</span>
+      <span class="tag tag-category">医疗</span>
+    </div>
+    <div class="en-text">The <span class="kw" style="color:#dc2626;font-weight:700;" title="Leon Zoo / 墨西哥瓜纳华托州莱昂动物园 / 高级">Leon Zoo</span> in Guanajuato, Mexico, temporarily closed this week after an outbreak of <span class="kw" style="color:#dc2626;font-weight:700;" title="avian influenza / 禽流感 / 高级">avian influenza</span> killed several birds, a wild cat and a spider monkey, while 15 workers developed flu-like symptoms, Mexican media reported on November 26.</div>
+    <div class="zh-text">据墨西哥媒体报道，<span class="kw" style="color:#dc2626;font-weight:700;" title="Leon Zoo / 墨西哥瓜纳华托州莱昂动物园 / 高级">墨西哥瓜纳华托州莱昂动物园</span>（Leon Zoo）本周因 avian influenza（<span class="kw" style="color:#dc2626;font-weight:700;" title="avian influenza / 禽流感 / 高级">禽流感</span>）疫情暂时关闭，疫情已致多只鸟类、一只野生猫科动物和一只蜘蛛猴死亡，另有15名工作人员出现流感样症状。</div>
+    <div class="source-link"><a href="https://mexiconewsdaily.com/" target="_blank" rel="noopener">🔗 来源链接</a></div>
+  </div>
+
+  <div class="news-card" data-search="墨西哥 文化 The auction sale of Frida Kahlo's 1952 painting 'Congress of the Peoples for Peace' was postponed just hours before bidding started, with the withdrawal linked to the same ownership issues that surround the Gelman Collection, Mexican media reported on November 26. 据墨西哥媒体报道，墨西哥著名画家弗里达·卡罗（Frida Kahlo）1952年画作《各国人民争取和平大会》在开拍前数小时被临时撤拍（withdrawn from auction），原因与围绕赫尔曼收藏（Gelman Collection）的权属争议相同。">
+    <div class="tags">
+      <span class="tag tag-country">🇲🇽 墨西哥</span>
+      <span class="tag tag-category">文化</span>
+    </div>
+    <div class="en-text">The auction sale of <span class="kw" style="color:#dc2626;font-weight:700;" title="Frida Kahlo / 卡罗 / 高级">Frida Kahlo</span>'s 1952 painting 'Congress of the Peoples for Peace' was postponed just hours before bidding started, with the withdrawal linked to the same ownership issues that surround the <span class="kw" style="color:#dc2626;font-weight:700;" title="Gelman Collection / 围绕赫尔曼收藏 / 高级">Gelman Collection</span>, Mexican media reported on November 26.</div>
+    <div class="zh-text">据墨西哥媒体报道，墨西哥著名画家弗里达·<span class="kw" style="color:#dc2626;font-weight:700;" title="Frida Kahlo / 卡罗 / 高级">卡罗</span>（Frida Kahlo）1952年画作《各国人民争取和平大会》在开拍前数小时被临时撤拍（withdrawn from auction），原因与<span class="kw" style="color:#dc2626;font-weight:700;" title="Gelman Collection / 围绕赫尔曼收藏 / 高级">围绕赫尔曼收藏</span>（Gelman Collection）的权属争议相同。</div>
+    <div class="source-link"><a href="https://mexiconewsdaily.com/" target="_blank" rel="noopener">🔗 来源链接</a></div>
+  </div>
+
+  <div class="news-card" data-search="墨西哥 社会 Mexico's customs authority seized 18 million counterfeit cigarettes in the Michoacan port city on November 26, as illegal cigarettes accounted for nearly 23.3 percent, or about 9.2 billion sticks, of all cigarettes sold in Mexico last year. 墨西哥海关11月26日在米却肯州（Michoacan）港口城市查获1800万支 counterfeit cigarettes（假烟），去年墨西哥售出的香烟中约23.3%（约92亿支）为非法卷烟，假烟走私已成为当地重大犯罪问题。">
+    <div class="tags">
+      <span class="tag tag-country">🇲🇽 墨西哥</span>
+      <span class="tag tag-category">社会</span>
+    </div>
+    <div class="en-text">Mexico's customs authority seized 18 million <span class="kw" style="color:#dc2626;font-weight:700;" title="counterfeit cigarettes / 约92亿支 / 高级">counterfeit cigarettes</span> in the <span class="kw" style="color:#dc2626;font-weight:700;" title="Michoacan / 米却肯州 / 高级">Michoacan</span> port city on November 26, as illegal cigarettes accounted for nearly 23.3 percent, or about 9.2 billion sticks, of all cigarettes sold in Mexico last year.</div>
+    <div class="zh-text">墨西哥海关11月26日在<span class="kw" style="color:#dc2626;font-weight:700;" title="Michoacan / 米却肯州 / 高级">米却肯州</span>（Michoacan）港口城市查获1800万支 counterfeit cigarettes（假烟），去年墨西哥售出的香烟中约23.3%（<span class="kw" style="color:#dc2626;font-weight:700;" title="counterfeit cigarettes / 约92亿支 / 高级">约92亿支</span>）为非法卷烟，假烟走私已成为当地重大犯罪问题。</div>
+    <div class="source-link"><a href="https://mexiconewsdaily.com/" target="_blank" rel="noopener">🔗 来源链接</a></div>
+  </div>
+</div>
+<div class="country-section" data-search="俄罗斯">
+  <div class="country-header">
+    <span>🇷🇺 俄罗斯</span>
+    <span style="font-size:12px;color:var(--text-secondary);font-weight:400">1 条</span>
+  </div>
+
+  <div class="news-card" data-search="俄罗斯 科技 Russian President Vladimir Putin said on November 26 that Russia needs to update its national AI strategy through 2036 to gain a leading position in artificial intelligence research, proposing a public-private partnership framework to accelerate the construction of data processing centers and calling for rules defining what AI agents may not do without human control. 俄罗斯总统普京11月26日在莫斯科表示，为争取人工智能（AI Artificial Intelligence）研发领先地位，俄罗斯需更新2036年前国家AI战略，并提出建立政府与社会资本合作（PPP Public-Private Partnership）制度体系以加快数据处理中心建设，同时强调需界定AI智能体（AI agent）在无人为控制下不得执行的操作范围。">
+    <div class="tags">
+      <span class="tag tag-country">🇷🇺 俄罗斯</span>
+      <span class="tag tag-category">科技</span>
+    </div>
+    <div class="en-text">Russian President Vladimir Putin said on November 26 that Russia needs to update its national <span class="kw" style="color:#2563eb;font-weight:700;" title="AI / 人工智能 / 中级">AI</span> strategy through 2036 to gain a leading position in <span class="kw" style="color:#dc2626;font-weight:700;" title="artificial intelligence / 人工智能 / 高级">artificial intelligence</span> research, proposing a public-private partnership framework to accelerate the construction of data processing centers and calling for rules defining what <span class="kw" style="color:#2563eb;font-weight:700;" title="AI / 人工智能 / 中级">AI</span> agents may not do without human control.</div>
+    <div class="zh-text">俄罗斯总统普京11月26日在莫斯科表示，为争取<span class="kw" style="color:#dc2626;font-weight:700;" title="artificial intelligence / 人工智能 / 高级">人工智能</span>（AI Artificial Intelligence）研发领先地位，俄罗斯需更新2036年前国家AI战略，并提出建立政府与社会资本合作（PPP Public-Private Partnership）制度体系以加快数据处理中心建设，同时强调需界定AI智能体（AI agent）在无人为控制下不得执行的操作范围。</div>
+    <div class="source-link"><a href="https://news.china.com.cn/2026-11/27/content_118791656.shtml" target="_blank" rel="noopener">🔗 来源链接</a></div>
+  </div>
+</div>
+<div class="country-section" data-search="美国">
+  <div class="country-header">
+    <span>🇺🇸 美国</span>
+    <span style="font-size:12px;color:var(--text-secondary);font-weight:400">5 条</span>
+  </div>
+
+  <div class="news-card" data-search="美国 经济 The US Trade Representative's office released the results of its Section 301 investigation into so-called structural overcapacity, proposing new tariffs of 15 to 20 percent on 14 economies including the EU, Japan, South Korea, India and China, with targeted rates many of which would not exceed levels already agreed in existing trade deals and the new tariffs possibly taking effect only months later. 据11月26日财经早餐报道，美国贸易代表办公室公布对包括欧盟、日本、韩国、印度、中国等14个经济体的结构性产能过剩301调查（Section 301 investigation）结果，提议加征15%至20%的新关税（tariff），新关税具有针对性、许多不会超过既有贸易协议税率，或数月后才生效。">
+    <div class="tags">
+      <span class="tag tag-country">🇺🇸 美国</span>
+      <span class="tag tag-category">经济</span>
+    </div>
+    <div class="en-text">The US Trade Representative's office released the results of its <span class="kw" style="color:#dc2626;font-weight:700;" title="Section 301 investigation / 调查 / 高级">Section 301 investigation</span> into so-called structural overcapacity, proposing new <span class="kw" style="color:#dc2626;font-weight:700;" title="tariff / 经济体加征关税 / 高级">tariffs</span> of 15 to 20 percent on 14 economies including the EU, Japan, South Korea, India and China, with targeted rates many of which would not exceed levels already agreed in existing trade deals and the new <span class="kw" style="color:#dc2626;font-weight:700;" title="tariff / 经济体加征关税 / 高级">tariffs</span> possibly taking effect only months later.</div>
+    <div class="zh-text">据11月26日财经早餐报道，美国贸易代表办公室公布对包括欧盟、日本、韩国、印度、中国等14个经济体的结构性产能过剩301<span class="kw" style="color:#dc2626;font-weight:700;" title="Section 301 investigation / 调查 / 高级">调查</span>（Section 301 investigation）结果，提议加征15%至20%的<span class="kw" style="color:#dc2626;font-weight:700;" title="tariff / 新关税 / 高级">新关税</span>（tariff），<span class="kw" style="color:#dc2626;font-weight:700;" title="tariff / 新关税 / 高级">新关税</span>具有针对性、许多不会超过既有贸易协议税率，或数月后才生效。</div>
+    <div class="source-link"><a href="https://news.qq.com/rain/a/20261126A04EEK00" target="_blank" rel="noopener">🔗 来源链接</a></div>
+  </div>
+
+  <div class="news-card" data-search="美国 经济 US personal consumption expenditures prices rose 3.8 percent year on year in October, the highest since May 2023, with core PCE up 3.3 percent and above expectations, while the Commerce Department sharply revised third-quarter real GDP annualized growth up to 4.3 percent from 3.4 percent, reinforcing expectations of a Federal Reserve rate hike in December. 美国10月个人消费支出物价指数（PCE Personal Consumption Expenditures）同比上涨3.8%创2023年5月以来新高，核心PCE同比上涨3.3%高于预期，同时第三季度实际国内生产总值（GDP Gross Domestic Product）年化增速从3.4%大幅上修至4.3%，进一步强化市场对美联储（Fed Federal Reserve System）12月加息的预期。">
+    <div class="tags">
+      <span class="tag tag-country">🇺🇸 美国</span>
+      <span class="tag tag-category">经济</span>
+    </div>
+    <div class="en-text">US personal consumption expenditures prices rose 3.8 percent year on year in October, the highest since May 2023, with core <span class="kw" style="color:#2563eb;font-weight:700;" title="PCE / 人消费支出物价指数 / 中级">PCE</span> up 3.3 percent and above expectations, while the Commerce Department sharply revised third-quarter real <span class="kw" style="color:#2563eb;font-weight:700;" title="GDP / 生产总值 / 中级">GDP</span> annualized growth up to 4.3 percent from 3.4 percent, reinforcing expectations of a Federal Reserve rate hike in December.</div>
+    <div class="zh-text">美国10月个<span class="kw" style="color:#2563eb;font-weight:700;" title="PCE / 人消费支出物价指数 / 中级">人消费支出物价指数</span>（PCE Personal Consumption Expenditures）同比上涨3.8%创2023年5月以来新高，<span class="kw" style="color:#dc2626;font-weight:700;" title="nuclear / 核 / 高级">核</span>心PCE同比上涨3.3%高于预期，同时第三季度实际国内<span class="kw" style="color:#2563eb;font-weight:700;" title="GDP / 生产总值 / 中级">生产总值</span>（GDP Gross Domestic Product）年化增速从3.4%大幅上修至4.3%，进一步强化市场对美联储（Fed Federal Reserve System）12月加息的预期。</div>
+    <div class="source-link"><a href="https://caifuhao.eastmoney.com/news/20261126070712682730590" target="_blank" rel="noopener">🔗 来源链接</a></div>
+  </div>
+
+  <div class="news-card" data-search="美国 航天 The US Federal Communications Commission has conditionally approved SpaceX's Starmind orbital data center constellation of up to 1 million satellites that would process data in orbit using satellite-mounted computing equipment to support high-compute workloads such as artificial intelligence, the first such approval by the FCC. 美国联邦通信委员会（FCC Federal Communications Commission）附条件批准SpaceX部署至多100万颗卫星的Starmind轨道数据中心（orbital data center）星座，利用星载计算设备在轨处理数据以支持人工智能等高算力需求，这是美国监管机构首次批准此类项目。">
+    <div class="tags">
+      <span class="tag tag-country">🇺🇸 美国</span>
+      <span class="tag tag-category">航天</span>
+    </div>
+    <div class="en-text">The US Federal Communications Commission has conditionally approved SpaceX's Starmind <span class="kw" style="color:#dc2626;font-weight:700;" title="orbital data center / 轨道数据中心 / 高级">orbital data center</span> constellation of up to 1 million <span class="kw" style="color:#dc2626;font-weight:700;" title="satellite / 卫星 / 高级">satellites</span> that would process data in orbit using <span class="kw" style="color:#dc2626;font-weight:700;" title="satellite / 卫星 / 高级">satellite</span>-mounted computing equipment to support high-compute workloads such as <span class="kw" style="color:#dc2626;font-weight:700;" title="artificial intelligence / 人工智能 / 高级">artificial intelligence</span>, the first such approval by the <span class="kw" style="color:#2563eb;font-weight:700;" title="FCC / 美国联邦通信委员会 / 中级">FCC</span>.</div>
+    <div class="zh-text"><span class="kw" style="color:#2563eb;font-weight:700;" title="FCC / 美国联邦通信委员会 / 中级">美国联邦通信委员会</span>（FCC Federal Communications Commission）附条件批准SpaceX部署至多100万颗<span class="kw" style="color:#dc2626;font-weight:700;" title="satellite / 卫星 / 高级">卫星</span>的Starmind<span class="kw" style="color:#dc2626;font-weight:700;" title="orbital data center / 轨道数据中心 / 高级">轨道数据中心</span>（orbital data center）星座，利用星载计算设备在轨处理数据以支持<span class="kw" style="color:#dc2626;font-weight:700;" title="artificial intelligence / 人工智能 / 高级">人工智能</span>等高算力需求，这是美国监管机构首次批准此类项目。</div>
+    <div class="source-link"><a href="https://news.qq.com/rain/a/20261126A04RZY00" target="_blank" rel="noopener">🔗 来源链接</a></div>
+  </div>
+
+  <div class="news-card" data-search="美国 医疗 Elon Musk's brain-computer interface company Neuralink announced it has received US Food and Drug Administration approval to launch the LINK pivotal clinical trial, the first such pivotal trial for an implantable brain-computer interface in the US, which will evaluate the system's safety and effectiveness for patients severely paralyzed by ALS. 马斯克旗下脑机接口（BCI Brain-Computer Interface）公司Neuralink宣布获得美国食品药品监督管理局（FDA Food and Drug Administration）批准启动LINK关键性临床试验（clinical trial），这是美国首项植入式脑机接口关键性试验，将评估该系统对肌萎缩侧索硬化症（ALS）导致严重瘫痪患者的安全性和有效性。">
+    <div class="tags">
+      <span class="tag tag-country">🇺🇸 美国</span>
+      <span class="tag tag-category">医疗</span>
+    </div>
+    <div class="en-text">Elon Musk's brain-computer interface company Neuralink announced it has received US Food and Drug Administration approval to launch the LINK pivotal <span class="kw" style="color:#dc2626;font-weight:700;" title="clinical trial / 关键性临床试验 / 高级">clinical trial</span>, the first such pivotal trial for an implantable brain-computer interface in the US, which will evaluate the system's safety and effectiveness for patients severely paralyzed by <span class="kw" style="color:#2563eb;font-weight:700;" title="ALS / 肌萎缩侧索硬化症 / 中级">ALS</span>.</div>
+    <div class="zh-text">马斯克旗下脑机接口（BCI Brain-Computer Interface）公司Neuralink宣布获得美国食品药品监督管理局（FDA Food and Drug Administration）批准启动LINK<span class="kw" style="color:#dc2626;font-weight:700;" title="clinical trial / 关键性临床试验 / 高级">关键性临床试验</span>（clinical trial），这是美国首项植入式脑机接口关键性试验，将评估该系统对<span class="kw" style="color:#2563eb;font-weight:700;" title="ALS / 肌萎缩侧索硬化症 / 中级">肌萎缩侧索硬化症</span>（ALS）导致严重瘫痪患者的安全性和有效性。</div>
+    <div class="source-link"><a href="https://news.qq.com/rain/a/20261126A04RZY00" target="_blank" rel="noopener">🔗 来源链接</a></div>
+  </div>
+
+  <div class="news-card" data-search="美国 社会 San Francisco is experiencing a new round of surging home prices and rents as the artificial intelligence industry boom widens the income gap in the city, with high-paying AI jobs driving up housing demand in key neighborhoods. 随着人工智能（AI Artificial Intelligence）产业繁荣加剧收入差距，美国旧金山（San Francisco）正经历新一轮房价与 rent（租金）飙升，高薪AI岗位推升核心城区住房需求。">
+    <div class="tags">
+      <span class="tag tag-country">🇺🇸 美国</span>
+      <span class="tag tag-category">社会</span>
+    </div>
+    <div class="en-text"><span class="kw" style="color:#dc2626;font-weight:700;" title="San Francisco / 美国旧金山 / 高级">San Francisco</span> is experiencing a new round of surging home prices and rents as the <span class="kw" style="color:#dc2626;font-weight:700;" title="artificial intelligence / 人工智能 / 高级">artificial intelligence</span> industry boom widens the income gap in the city, with high-paying <span class="kw" style="color:#2563eb;font-weight:700;" title="AI / 人工智能 / 中级">AI</span> jobs driving up housing demand in key neighborhoods.</div>
+    <div class="zh-text">随着<span class="kw" style="color:#dc2626;font-weight:700;" title="artificial intelligence / 人工智能 / 高级">人工智能</span>（AI Artificial Intelligence）产业繁荣加剧收入差距，<span class="kw" style="color:#dc2626;font-weight:700;" title="San Francisco / 美国旧金山 / 高级">美国旧金山</span>（San Francisco）正经历新一轮房价与 rent（租金）飙升，高薪AI岗位推升<span class="kw" style="color:#dc2626;font-weight:700;" title="nuclear / 核 / 高级">核</span>心城区住房需求。</div>
+    <div class="source-link"><a href="https://cn.chinadaily.com.cn/5b753f9fa310030f813cf408/5bd54dd6a3101a87ca8ff5f8/5bd54e59a3101a87ca8ff606" target="_blank" rel="noopener">🔗 来源链接</a></div>
+  </div>
+</div>
+<div class="country-section" data-search="全球">
+  <div class="country-header">
+    <span>🌍 全球</span>
+    <span style="font-size:12px;color:var(--text-secondary);font-weight:400">7 条</span>
+  </div>
+
+  <div class="news-card" data-search="全球 地缘政治 Saudi Arabia's Energy Ministry said a hostile aerial projectile struck the Jazan refinery of Saudi Aramco on November 26, killing a Nepalese worker, wounding several others and halting some operations at the 400,000-barrel-a-day plant, with the Saudi-led coalition blaming Yemen's Houthis and warning of a firm military response to attacks on civilian infrastructure. 沙特能源部证实，沙特阿美（Aramco）吉赞炼油厂（refinery）11月26日遭敌方空中投射物袭击，造成一名尼泊尔工人死亡、多人受伤，日产40万桶的炼厂部分生产临时中断，沙特主导的多国联军指认也门胡塞武装发动袭击，并警告将对袭击民用设施的行为予以坚决军事回应。">
+    <div class="tags">
+      <span class="tag tag-country">🌍 全球</span>
+      <span class="tag tag-category">地缘政治</span>
+    </div>
+    <div class="en-text">Saudi Arabia's Energy Ministry said a hostile aerial projectile struck the Jazan <span class="kw" style="color:#dc2626;font-weight:700;" title="refinery / 吉赞炼油厂 / 高级">refinery</span> of Saudi <span class="kw" style="color:#dc2626;font-weight:700;" title="Aramco / 沙特阿美 / 高级">Aramco</span> on November 26, killing a Nepalese worker, wounding several others and halting some operations at the 400,000-barrel-a-day plant, with the Saudi-led coalition blaming Yemen's Houthis and warning of a firm military response to attacks on civilian infrastructure.</div>
+    <div class="zh-text">沙特能源部证实，<span class="kw" style="color:#dc2626;font-weight:700;" title="Aramco / 沙特阿美 / 高级">沙特阿美</span>（Aramco）<span class="kw" style="color:#dc2626;font-weight:700;" title="refinery / 吉赞炼油厂 / 高级">吉赞炼油厂</span>（<span class="kw" style="color:#dc2626;font-weight:700;" title="refinery / 吉赞炼油厂 / 高级">refinery</span>）11月26日遭敌方空中投射物袭击，造成一名尼泊尔工人死亡、多人受伤，日产40万桶的炼厂部分生产临时中断，沙特主导的多国联军指认也门胡塞武装发动袭击，并警告将对袭击民用设施的行为予以坚决军事回应。</div>
+    <div class="source-link"><a href="https://www.straitstimes.com/world/middle-east/attack-on-saudi-aramcos-jazan-refinery-kills-nepalese-worker-halts-some-operations" target="_blank" rel="noopener">🔗 来源链接</a></div>
+  </div>
+
+  <div class="news-card" data-search="全球 能源 Iran's Islamic Revolutionary Guard Corps Navy said two tankers, including a very large crude carrier loaded with more than 2 million barrels of oil, hit sea mines and caught fire north of Oman's Khasab port in the Strait of Hormuz on November 26, as Brent crude climbed toward 96 dollars a barrel on escalating Middle East supply risks. 伊朗伊斯兰革命卫队海军26日发表声明说，两艘油轮（oil tanker）当天在霍尔木兹海峡（Strait of Hormuz）阿曼海塞卜港以北水域触雷爆炸起火，其中一艘为载有超过200万桶原油的超大型油轮；受中东供应风险升级影响，布伦特原油（Brent crude）升至每桶96美元附近。">
+    <div class="tags">
+      <span class="tag tag-country">🌍 全球</span>
+      <span class="tag tag-category">能源</span>
+    </div>
+    <div class="en-text">Iran's Islamic Revolutionary Guard Corps Navy said two tankers, including a very large crude carrier loaded with more than 2 million barrels of oil, hit sea mines and caught fire north of Oman's Khasab port in the <span class="kw" style="color:#dc2626;font-weight:700;" title="Strait of Hormuz / 霍尔木兹海峡 / 高级">Strait of Hormuz</span> on November 26, as <span class="kw" style="color:#dc2626;font-weight:700;" title="Brent crude / 布伦特原油 / 高级">Brent crude</span> climbed toward 96 dollars a barrel on escalating Middle East supply risks.</div>
+    <div class="zh-text">伊朗伊斯兰革命卫队海军26日发表声明说，两艘油轮（oil tanker）当天在<span class="kw" style="color:#dc2626;font-weight:700;" title="Strait of Hormuz / 霍尔木兹海峡 / 高级">霍尔木兹海峡</span>（<span class="kw" style="color:#dc2626;font-weight:700;" title="Strait of Hormuz / 霍尔木兹海峡 / 高级">Strait of Hormuz</span>）阿曼海塞卜港以北水域触雷爆炸起火，其中一艘为载有超过200万桶原油的超大型油轮；受中东供应风险升级影响，<span class="kw" style="color:#dc2626;font-weight:700;" title="Brent crude / 布伦特原油 / 高级">布伦特原油</span>（Brent crude）升至每桶96美元附近。</div>
+    <div class="source-link"><a href="https://finance.eastmoney.com/a/202611263940966396.html" target="_blank" rel="noopener">🔗 来源链接</a></div>
+  </div>
+
+  <div class="news-card" data-search="全球 医疗 The fast-moving Ebola outbreak in eastern Congo has topped 12,000 confirmed cases, government data showed on November 26, with violence forcing some responders to evacuate and hampering efforts to contain the disease. 刚果（金）政府数据显示，该国东部快速蔓延的埃博拉（Ebola）疫情确诊病例已超过1.2万例，暴力冲突迫使部分防疫人员撤离，阻碍了疫情防控（outbreak containment）工作。">
+    <div class="tags">
+      <span class="tag tag-country">🌍 全球</span>
+      <span class="tag tag-category">医疗</span>
+    </div>
+    <div class="en-text">The fast-moving <span class="kw" style="color:#dc2626;font-weight:700;" title="Ebola / 埃博拉 / 高级">Ebola</span> outbreak in eastern Congo has topped 12,000 confirmed cases, government data showed on November 26, with violence forcing some responders to evacuate and hampering efforts to contain the disease.</div>
+    <div class="zh-text">刚果（金）政府数据显示，该国东部快速蔓延的<span class="kw" style="color:#dc2626;font-weight:700;" title="Ebola / 埃博拉 / 高级">埃博拉</span>（Ebola）疫情确诊病例已超过1.2万例，暴力冲突迫使部分防疫人员撤离，阻碍了疫情防控（outbreak containment）工作。</div>
+    <div class="source-link"><a href="https://www.usnews.com/news/world?page=3" target="_blank" rel="noopener">🔗 来源链接</a></div>
+  </div>
+
+  <div class="news-card" data-search="全球 能源 The EU is entering winter with its lowest gas reserves on record, IEA Executive Director Fatih Birol warned, noting that gas prices have surged 140 percent since February, that about a third of Russian diesel deliveries have stopped coming after Ukrainian attacks on Russian refineries, and that governments should have taken necessary measures much earlier. 国际能源署（IEA International Energy Agency）署长比罗尔警告，欧盟正以有记录以来最低的天然气（natural gas）储备进入冬季，2月以来气价已上涨140%，乌克兰对俄炼油厂的袭击令约三分之一俄罗斯柴油供应中断，各国政府本应更早采取必要措施。">
+    <div class="tags">
+      <span class="tag tag-country">🌍 全球</span>
+      <span class="tag tag-category">能源</span>
+    </div>
+    <div class="en-text">The EU is entering winter with its lowest gas reserves on record, <span class="kw" style="color:#2563eb;font-weight:700;" title="IEA / 国际能源署 / 中级">IEA</span> Executive Director Fatih Birol warned, noting that gas prices have surged 140 percent since February, that about a third of Russian diesel deliveries have stopped coming after Ukrainian attacks on Russian <span class="kw" style="color:#dc2626;font-weight:700;" title="refinery / 吉赞炼油厂 / 高级">refineries</span>, and that governments should have taken necessary measures much earlier.</div>
+    <div class="zh-text"><span class="kw" style="color:#2563eb;font-weight:700;" title="IEA / 国际能源署 / 中级">国际能源署</span>（IEA International Energy Agency）署长比罗尔警告，欧盟正以有记录以来最低的天然气（natural gas）储备进入冬季，2月以来气价已上涨140%，乌克兰对俄<span class="kw" style="color:#dc2626;font-weight:700;" title="refinery / 吉赞炼油厂 / 高级">炼油厂</span>的袭击令约三分之一俄罗斯柴油供应中断，各国政府本应更早采取必要措施。</div>
+    <div class="source-link"><a href="https://danews.top/eu-entering-winter-with-lowest-gas-reserves-on-record-iea-boss-warns-63188.html" target="_blank" rel="noopener">🔗 来源链接</a></div>
+  </div>
+
+  <div class="news-card" data-search="全球 灾害 A large explosion and fire at a major oil facility in Bangkok injured at least nine people on November 26 and briefly forced nearby residents to evacuate, according to the Associated Press. 据美联社报道，泰国曼谷（Bangkok）一处大型石油设施（oil facility）11月26日发生剧烈爆炸并起火，造成至少9人受伤，附近居民一度紧急疏散。">
+    <div class="tags">
+      <span class="tag tag-country">🌍 全球</span>
+      <span class="tag tag-category">灾害</span>
+    </div>
+    <div class="en-text">A large explosion and fire at a major <span class="kw" style="color:#dc2626;font-weight:700;" title="oil facility / 一处大型石油设施 / 高级">oil facility</span> in <span class="kw" style="color:#dc2626;font-weight:700;" title="Bangkok / 泰国曼谷 / 高级">Bangkok</span> injured at least nine people on November 26 and briefly forced nearby residents to evacuate, according to the Associated Press.</div>
+    <div class="zh-text">据美联社报道，<span class="kw" style="color:#dc2626;font-weight:700;" title="Bangkok / 泰国曼谷 / 高级">泰国曼谷</span>（Bangkok）<span class="kw" style="color:#dc2626;font-weight:700;" title="oil facility / 一处大型石油设施 / 高级">一处大型石油设施</span>（oil facility）11月26日发生剧烈爆炸并起火，造成至少9人受伤，附近居民一度紧急疏散。</div>
+    <div class="source-link"><a href="https://www.usnews.com/news/world?page=3" target="_blank" rel="noopener">🔗 来源链接</a></div>
+  </div>
+
+  <div class="news-card" data-search="全球 灾害 Egyptian authorities have detained a driver suspected of causing a fuel tanker to overturn on a major highway in Cairo, a crash that killed 31 people, the Associated Press reported on November 26. 据美联社11月26日报道，埃及当局已拘留一名涉嫌在开罗（Cairo）主要公路上导致 fuel tanker（油罐车）侧翻的司机，该事故已造成31人死亡。">
+    <div class="tags">
+      <span class="tag tag-country">🌍 全球</span>
+      <span class="tag tag-category">灾害</span>
+    </div>
+    <div class="en-text">Egyptian authorities have detained a driver suspected of causing a <span class="kw" style="color:#dc2626;font-weight:700;" title="fuel tanker / 油罐车 / 高级">fuel tanker</span> to overturn on a major highway in <span class="kw" style="color:#dc2626;font-weight:700;" title="Cairo / 开罗 / 高级">Cairo</span>, a crash that killed 31 people, the Associated Press reported on November 26.</div>
+    <div class="zh-text">据美联社11月26日报道，埃及当局已拘留一名涉嫌在<span class="kw" style="color:#dc2626;font-weight:700;" title="Cairo / 开罗 / 高级">开罗</span>（Cairo）主要公路上导致 fuel tanker（<span class="kw" style="color:#dc2626;font-weight:700;" title="fuel tanker / 油罐车 / 高级">油罐车</span>）侧翻的司机，该事故已造成31人死亡。</div>
+    <div class="source-link"><a href="https://www.usnews.com/news/world?page=3" target="_blank" rel="noopener">🔗 来源链接</a></div>
+  </div>
+
+  <div class="news-card" data-search="全球 文化 The 2026 Lamu Cultural Festival kicked off on November 26 in Kenya's Lamu Old Town, a UNESCO World Heritage Site, under stringent security measures including a public ban on carrying machetes and knives, with dhow sailing races, donkey races and Swahili cultural showcases expected to draw thousands of visitors over three days. 肯尼亚拉穆文化节（Lamu Cultural Festival）11月26日在联合国教科文组织世界遗产地拉穆古镇开幕，为期三天，当局在公共场合禁携砍刀刀具并部署严密安保，单桅帆船赛、骑驴赛和斯瓦希里文化展示预计吸引数千名游客，有力带动当地 cultural tourism（文化旅游）。">
+    <div class="tags">
+      <span class="tag tag-country">🌍 全球</span>
+      <span class="tag tag-category">文化</span>
+    </div>
+    <div class="en-text">The 2026 <span class="kw" style="color:#dc2626;font-weight:700;" title="Lamu Cultural Festival / 肯尼亚拉穆文化节 / 高级">Lamu Cultural Festival</span> kicked off on November 26 in Kenya's Lamu Old Town, a UNESCO World Heritage Site, under stringent security measures including a public ban on carrying machetes and knives, with dhow sailing races, donkey races and Swahili cultural showcases expected to draw thousands of visitors over three days.</div>
+    <div class="zh-text"><span class="kw" style="color:#dc2626;font-weight:700;" title="Lamu Cultural Festival / 肯尼亚拉穆文化节 / 高级">肯尼亚拉穆文化节</span>（Lamu Cultural Festival）11月26日在联合国教科文组织世界遗产地拉穆古镇开幕，为期三天，当局在公共场合禁携砍刀刀具并部署严密安保，单桅帆船赛、骑驴赛和斯瓦希里文化展示预计吸引数千名游客，有力带动当地 cultural tourism（文化旅游）。</div>
+    <div class="source-link"><a href="https://www.nation.africa/kenya/counties/lamu/police-ban-machetes-knives-as-lamu-cultural-festival-kicks-off--5685118" target="_blank" rel="noopener">🔗 来源链接</a></div>
+  </div>
+</div>
+<div class="section-title"><span class="icon">🔑</span> 关键词表</div>
+<div class="keywords-section">
+
+  <div class="kw-card" data-search="agricultural subsidies 农业补贴 经济 高级">
+    <div class="kw-pair">
+      <div class="kw-en">agricultural subsidies</div>
+      <div class="kw-zh">农业补贴</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">经济</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="Aramco 沙特阿美 地缘政治 高级">
+    <div class="kw-pair">
+      <div class="kw-en">Aramco</div>
+      <div class="kw-zh">沙特阿美</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">地缘政治</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="artificial intelligence 人工智能 科技 高级">
+    <div class="kw-pair">
+      <div class="kw-en">artificial intelligence</div>
+      <div class="kw-zh">人工智能</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">科技</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="average weekly earnings 平均每周收入 经济 高级">
+    <div class="kw-pair">
+      <div class="kw-en">average weekly earnings</div>
+      <div class="kw-zh">平均每周收入</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">经济</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="avian influenza 禽流感 医疗 高级">
+    <div class="kw-pair">
+      <div class="kw-en">avian influenza</div>
+      <div class="kw-zh">禽流感</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">医疗</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="Bangkok 泰国曼谷 灾害 高级">
+    <div class="kw-pair">
+      <div class="kw-en">Bangkok</div>
+      <div class="kw-zh">泰国曼谷</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">灾害</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="Bank of Japan 本银行 经济 高级">
+    <div class="kw-pair">
+      <div class="kw-en">Bank of Japan</div>
+      <div class="kw-zh">本银行</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">经济</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="Black Friday 黑色星期五 经济 高级">
+    <div class="kw-pair">
+      <div class="kw-en">Black Friday</div>
+      <div class="kw-zh">黑色星期五</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">经济</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="Brent crude 布伦特原油 能源 高级">
+    <div class="kw-pair">
+      <div class="kw-en">Brent crude</div>
+      <div class="kw-zh">布伦特原油</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">能源</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="budget 预算 经济 高级">
+    <div class="kw-pair">
+      <div class="kw-en">budget</div>
+      <div class="kw-zh">预算</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">经济</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="Bureau of Meteorology 澳大利亚气象局 环境政策 高级">
+    <div class="kw-pair">
+      <div class="kw-en">Bureau of Meteorology</div>
+      <div class="kw-zh">澳大利亚气象局</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">环境政策</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="Cairo 开罗 灾害 高级">
+    <div class="kw-pair">
+      <div class="kw-en">Cairo</div>
+      <div class="kw-zh">开罗</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">灾害</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="carrier rocket 运载火箭 航天 高级">
+    <div class="kw-pair">
+      <div class="kw-en">carrier rocket</div>
+      <div class="kw-zh">运载火箭</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">航天</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="Central Bank 巴西中央银行 经济 高级">
+    <div class="kw-pair">
+      <div class="kw-en">Central Bank</div>
+      <div class="kw-zh">巴西中央银行</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">经济</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="clinical trial 关键性临床试验 医疗 高级">
+    <div class="kw-pair">
+      <div class="kw-en">clinical trial</div>
+      <div class="kw-zh">关键性临床试验</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">医疗</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="commercial space 商业航天 航天 高级">
+    <div class="kw-pair">
+      <div class="kw-en">commercial space</div>
+      <div class="kw-zh">商业航天</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">航天</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="communication network 通信网络 科技 高级">
+    <div class="kw-pair">
+      <div class="kw-en">communication network</div>
+      <div class="kw-zh">通信网络</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">科技</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="counterfeit cigarettes 约92亿支 社会 高级">
+    <div class="kw-pair">
+      <div class="kw-en">counterfeit cigarettes</div>
+      <div class="kw-zh">约92亿支</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">社会</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="current account 经常账户 经济 高级">
+    <div class="kw-pair">
+      <div class="kw-en">current account</div>
+      <div class="kw-zh">经常账户</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">经济</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="data center 数据中心 科技 高级">
+    <div class="kw-pair">
+      <div class="kw-en">data center</div>
+      <div class="kw-zh">数据中心</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">科技</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="decommissioning 未来核设施退役 能源 高级">
+    <div class="kw-pair">
+      <div class="kw-en">decommissioning</div>
+      <div class="kw-zh">未来核设施退役</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">能源</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="digital payments 数字支付 金融科技 高级">
+    <div class="kw-pair">
+      <div class="kw-en">digital payments</div>
+      <div class="kw-zh">数字支付</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">金融科技</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="drone 无人机 地缘政治 高级">
+    <div class="kw-pair">
+      <div class="kw-en">drone</div>
+      <div class="kw-zh">无人机</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">地缘政治</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="Ebola 埃博拉 医疗 高级">
+    <div class="kw-pair">
+      <div class="kw-en">Ebola</div>
+      <div class="kw-zh">埃博拉</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">医疗</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="electricity 电力 能源 高级">
+    <div class="kw-pair">
+      <div class="kw-en">electricity</div>
+      <div class="kw-zh">电力</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">能源</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="export 出口 经济 高级">
+    <div class="kw-pair">
+      <div class="kw-en">export</div>
+      <div class="kw-zh">出口</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">经济</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="Frida Kahlo 卡罗 文化 高级">
+    <div class="kw-pair">
+      <div class="kw-en">Frida Kahlo</div>
+      <div class="kw-zh">卡罗</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">文化</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="fuel tanker 油罐车 灾害 高级">
+    <div class="kw-pair">
+      <div class="kw-en">fuel tanker</div>
+      <div class="kw-zh">油罐车</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">灾害</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="Gelman Collection 围绕赫尔曼收藏 文化 高级">
+    <div class="kw-pair">
+      <div class="kw-en">Gelman Collection</div>
+      <div class="kw-zh">围绕赫尔曼收藏</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">文化</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="green electricity 绿色电力 能源 高级">
+    <div class="kw-pair">
+      <div class="kw-en">green electricity</div>
+      <div class="kw-zh">绿色电力</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">能源</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="heatwave 热浪 环境政策 高级">
+    <div class="kw-pair">
+      <div class="kw-en">heatwave</div>
+      <div class="kw-zh">热浪</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">环境政策</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="inflation 通胀 经济 高级">
+    <div class="kw-pair">
+      <div class="kw-en">inflation</div>
+      <div class="kw-zh">通胀</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">经济</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="Intelligence foundation models 基础模型 科技 高级">
+    <div class="kw-pair">
+      <div class="kw-en">Intelligence foundation models</div>
+      <div class="kw-zh">基础模型</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">科技</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="international airport 国际机场 旅游 高级">
+    <div class="kw-pair">
+      <div class="kw-en">international airport</div>
+      <div class="kw-zh">国际机场</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">旅游</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="investment 投资 经济 高级">
+    <div class="kw-pair">
+      <div class="kw-en">investment</div>
+      <div class="kw-zh">投资</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">经济</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="irregular migration 西班牙一座岛屿因非法移民 社会 高级">
+    <div class="kw-pair">
+      <div class="kw-en">irregular migration</div>
+      <div class="kw-zh">西班牙一座岛屿因非法移民</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">社会</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="Lamu Cultural Festival 肯尼亚拉穆文化节 文化 高级">
+    <div class="kw-pair">
+      <div class="kw-en">Lamu Cultural Festival</div>
+      <div class="kw-zh">肯尼亚拉穆文化节</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">文化</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="Leon Zoo 墨西哥瓜纳华托州莱昂动物园 医疗 高级">
+    <div class="kw-pair">
+      <div class="kw-en">Leon Zoo</div>
+      <div class="kw-zh">墨西哥瓜纳华托州莱昂动物园</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">医疗</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="London Underground 伦敦地铁 社会 高级">
+    <div class="kw-pair">
+      <div class="kw-en">London Underground</div>
+      <div class="kw-zh">伦敦地铁</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">社会</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="market stabilization fund 证券市场稳定基金 经济 高级">
+    <div class="kw-pair">
+      <div class="kw-en">market stabilization fund</div>
+      <div class="kw-zh">证券市场稳定基金</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">经济</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="medical institutions 医疗机构 医疗 高级">
+    <div class="kw-pair">
+      <div class="kw-en">medical institutions</div>
+      <div class="kw-zh">医疗机构</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">医疗</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="memory chip 存储芯片 科技 高级">
+    <div class="kw-pair">
+      <div class="kw-en">memory chip</div>
+      <div class="kw-zh">存储芯片</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">科技</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="Michoacan 米却肯州 社会 高级">
+    <div class="kw-pair">
+      <div class="kw-en">Michoacan</div>
+      <div class="kw-zh">米却肯州</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">社会</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="nuclear 核 能源 高级">
+    <div class="kw-pair">
+      <div class="kw-en">nuclear</div>
+      <div class="kw-zh">核</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">能源</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="Nvidia 英伟达 科技 高级">
+    <div class="kw-pair">
+      <div class="kw-en">Nvidia</div>
+      <div class="kw-zh">英伟达</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">科技</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="oil facility 一处大型石油设施 灾害 高级">
+    <div class="kw-pair">
+      <div class="kw-en">oil facility</div>
+      <div class="kw-zh">一处大型石油设施</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">灾害</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="orbital data center 轨道数据中心 航天 高级">
+    <div class="kw-pair">
+      <div class="kw-en">orbital data center</div>
+      <div class="kw-zh">轨道数据中心</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">航天</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="radar 雷达 地缘政治 高级">
+    <div class="kw-pair">
+      <div class="kw-en">radar</div>
+      <div class="kw-zh">雷达</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">地缘政治</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="refinery 吉赞炼油厂 地缘政治 高级">
+    <div class="kw-pair">
+      <div class="kw-en">refinery</div>
+      <div class="kw-zh">吉赞炼油厂</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">地缘政治</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="Rheinmetall 德国军工企业莱茵金属 地缘政治 高级">
+    <div class="kw-pair">
+      <div class="kw-en">Rheinmetall</div>
+      <div class="kw-zh">德国军工企业莱茵金属</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">地缘政治</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="rocket 火箭 航天 高级">
+    <div class="kw-pair">
+      <div class="kw-en">rocket</div>
+      <div class="kw-zh">火箭</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">航天</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="San Francisco 美国旧金山 社会 高级">
+    <div class="kw-pair">
+      <div class="kw-en">San Francisco</div>
+      <div class="kw-zh">美国旧金山</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">社会</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="satellite 卫星 航天 高级">
+    <div class="kw-pair">
+      <div class="kw-en">satellite</div>
+      <div class="kw-zh">卫星</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">航天</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="Section 301 条款 经济 高级">
+    <div class="kw-pair">
+      <div class="kw-en">Section 301</div>
+      <div class="kw-zh">条款</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">经济</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="Section 301 investigation 调查 经济 高级">
+    <div class="kw-pair">
+      <div class="kw-en">Section 301 investigation</div>
+      <div class="kw-zh">调查</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">经济</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="state of emergency 进入二级紧急状态 社会 高级">
+    <div class="kw-pair">
+      <div class="kw-en">state of emergency</div>
+      <div class="kw-zh">进入二级紧急状态</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">社会</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="storage supercycle 级周期 科技 高级">
+    <div class="kw-pair">
+      <div class="kw-en">storage supercycle</div>
+      <div class="kw-zh">级周期</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">科技</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="Strait of Hormuz 霍尔木兹海峡 能源 高级">
+    <div class="kw-pair">
+      <div class="kw-en">Strait of Hormuz</div>
+      <div class="kw-zh">霍尔木兹海峡</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">能源</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="strategic reserve 战略预备役 地缘政治 高级">
+    <div class="kw-pair">
+      <div class="kw-en">strategic reserve</div>
+      <div class="kw-zh">战略预备役</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">地缘政治</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="strike 罢工 社会 高级">
+    <div class="kw-pair">
+      <div class="kw-en">strike</div>
+      <div class="kw-zh">罢工</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">社会</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="tariff 经济体加征关税 经济 高级">
+    <div class="kw-pair">
+      <div class="kw-en">tariff</div>
+      <div class="kw-zh">经济体加征关税</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">经济</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="tariff 关税 经济 高级">
+    <div class="kw-pair">
+      <div class="kw-en">tariff</div>
+      <div class="kw-zh">关税</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">经济</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="tariff 新关税 经济 高级">
+    <div class="kw-pair">
+      <div class="kw-en">tariff</div>
+      <div class="kw-zh">新关税</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">经济</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="volatility 波动 经济 高级">
+    <div class="kw-pair">
+      <div class="kw-en">volatility</div>
+      <div class="kw-zh">波动</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">经济</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="wildfire 森林火灾 灾害 高级">
+    <div class="kw-pair">
+      <div class="kw-en">wildfire</div>
+      <div class="kw-zh">森林火灾</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">灾害</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="work permit 工作许可 社会 高级">
+    <div class="kw-pair">
+      <div class="kw-en">work permit</div>
+      <div class="kw-zh">工作许可</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">社会</span>
+      <span class="kw-diff" style="background:#dc2626">高级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="AI 人工智能 科技 中级">
+    <div class="kw-pair">
+      <div class="kw-en">AI</div>
+      <div class="kw-zh">人工智能</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">科技</span>
+      <span class="kw-diff" style="background:#2563eb">中级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="ALS 肌萎缩侧索硬化症 医疗 中级">
+    <div class="kw-pair">
+      <div class="kw-en">ALS</div>
+      <div class="kw-zh">肌萎缩侧索硬化症</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">医疗</span>
+      <span class="kw-diff" style="background:#2563eb">中级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="chip 芯片 科技 中级">
+    <div class="kw-pair">
+      <div class="kw-en">chip</div>
+      <div class="kw-zh">芯片</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">科技</span>
+      <span class="kw-diff" style="background:#2563eb">中级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="EDF 据媒体援引法国电力 能源 中级">
+    <div class="kw-pair">
+      <div class="kw-en">EDF</div>
+      <div class="kw-zh">据媒体援引法国电力</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">能源</span>
+      <span class="kw-diff" style="background:#2563eb">中级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="FCC 美国联邦通信委员会 航天 中级">
+    <div class="kw-pair">
+      <div class="kw-en">FCC</div>
+      <div class="kw-zh">美国联邦通信委员会</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">航天</span>
+      <span class="kw-diff" style="background:#2563eb">中级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="GDP 生产总值 经济 中级">
+    <div class="kw-pair">
+      <div class="kw-en">GDP</div>
+      <div class="kw-zh">生产总值</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">经济</span>
+      <span class="kw-diff" style="background:#2563eb">中级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="IBGE 统计局 经济 中级">
+    <div class="kw-pair">
+      <div class="kw-en">IBGE</div>
+      <div class="kw-zh">统计局</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">经济</span>
+      <span class="kw-diff" style="background:#2563eb">中级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="IEA 国际能源署 能源 中级">
+    <div class="kw-pair">
+      <div class="kw-en">IEA</div>
+      <div class="kw-zh">国际能源署</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">能源</span>
+      <span class="kw-diff" style="background:#2563eb">中级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="PCE 人消费支出物价指数 经济 中级">
+    <div class="kw-pair">
+      <div class="kw-en">PCE</div>
+      <div class="kw-zh">人消费支出物价指数</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">经济</span>
+      <span class="kw-diff" style="background:#2563eb">中级</span>
+    </div>
+  </div>
+
+  <div class="kw-card" data-search="SSD 固态硬盘 科技 中级">
+    <div class="kw-pair">
+      <div class="kw-en">SSD</div>
+      <div class="kw-zh">固态硬盘</div>
+    </div>
+    <div class="kw-meta">
+      <span class="kw-cat">科技</span>
+      <span class="kw-diff" style="background:#2563eb">中级</span>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  2026-11-26 · 每日新闻中英对照<br>
+  关键词按难度颜色标注，下划线高亮
+</div>
+
+<button class="back-top" onclick="scrollTo(0,0)" aria-label="回到顶部">↑</button>
+
+<script>
+function filterContent() {
+  var q = document.getElementById('searchInput').value.toLowerCase().trim();
+  var items = document.querySelectorAll('[data-search]');
+  items.forEach(function(el) {
+    var text = el.getAttribute('data-search').toLowerCase();
+    if (q === '' || text.indexOf(q) !== -1) {
+      el.style.display = '';
+    } else {
+      el.style.display = 'none';
+    }
+  });
+  var sections = document.querySelectorAll('.country-section');
+  sections.forEach(function(s) {
+    var visible = s.querySelectorAll('.news-card:not([style*="display: none"])');
+    if (q !== '' && visible.length === 0) {
+      s.style.display = 'none';
+    } else {
+      s.style.display = '';
+    }
+  });
+}
+
+function toggleTheme() {
+  var body = document.body;
+  var btn = document.querySelector('.theme-toggle');
+  if (body.classList.contains('green-mode')) {
+    body.classList.remove('green-mode');
+    body.classList.add('gray-mode');
+    btn.textContent = '⬜ 浅灰';
+    localStorage.setItem('wig-theme', 'gray');
+  } else if (body.classList.contains('gray-mode')) {
+    body.classList.remove('gray-mode');
+    btn.textContent = '🟩 浅绿';
+    localStorage.setItem('wig-theme', 'default');
+  } else {
+    body.classList.add('green-mode');
+    btn.textContent = '🟩 浅绿';
+    localStorage.setItem('wig-theme', 'green');
+  }
+}
+
+(function initTheme() {
+  var saved = localStorage.getItem('wig-theme');
+  var body = document.body;
+  var btn = document.querySelector('.theme-toggle');
+  if (saved === 'green') {
+    body.classList.add('green-mode');
+    btn.textContent = '🟩 浅绿';
+  } else if (saved === 'gray') {
+    body.classList.add('gray-mode');
+    btn.textContent = '⬜ 浅灰';
+  } else {
+    btn.textContent = '🟩 浅绿';
+  }
+})();
+</script>
+<script>window.__TTS_DATE__ = '2026-11-26'; window.__TTS_MAP__ = {"Japanese memory chip maker Kioxia surged 14.5 percent on November 26 after news of an SSD collaboration with Nvidia, leading a broad rally in Japanese semiconductor and AI hardware stocks including SoftBank Group and Advantest.": "japanese_memory_chip_maker_kio_8657b05f8c42.mp3", "Russian President Vladimir Putin said on November 26 that Russia needs to update its national AI strategy through 2036 to gain a leading position in artificial intelligence research, proposing a public-private partnership framework to accelerate the construction of data processing centers and calling for rules defining what AI agents may not do without human control.": "russian_president_vladimir_put_2ac677e4bba7.mp3", "volatility": "volatility_eafa9db12979.mp3", "tariff": "tariff_ba89f06d6958.mp3", "electricity": "electricity_641b2b00d03f.mp3", "Strait of Hormuz": "strait_of_hormuz_c2035dd59941.mp3", "Brent crude": "brent_crude_032c980e4931.mp3", "strategic reserve": "strategic_reserve_e2f4bb468737.mp3", "refinery": "refinery_29f89695e637.mp3", "carrier rocket": "carrier_rocket_27becab15d72.mp3", "The United States plans to impose tariffs of up to 25 percent on Indian imports under its Section 301 capacity investigation, though the rate could fall to 17 percent if a trade deal is reached through negotiations, with key export sectors such as pharmaceuticals granted exemptions limiting the real negative impact on Indian exporters.": "the_united_states_plans_to_imp_0d3af4a15fd1.mp3", "French President Emmanuel Macron said France will not accept even a one-euro cut in agricultural subsidies under the EU's next long-term budget, warning before the Brussels summit on November 26 that he could postpone negotiations until after the French presidential election if no deal is reached in December.": "french_president_emmanuel_macr_865047ba2ab5.mp3", "Mexico's customs authority seized 18 million counterfeit cigarettes in the Michoacan port city on November 26, as illegal cigarettes accounted for nearly 23.3 percent, or about 9.2 billion sticks, of all cigarettes sold in Mexico last year.": "mexico_s_customs_authority_sei_1655ef24d23b.mp3", "current account": "current_account_6b5423df0fdd.mp3", "Bureau of Meteorology": "bureau_of_meteorology_6d377b1a13dd.mp3", "San Francisco": "san_francisco_f4334fdfa1c7.mp3", "storage supercycle": "storage_supercycle_42d2e03f614e.mp3", "The Xiong'an Satellite Assembly, Integration and Testing Center officially went into operation on November 26, comprising a satellite flexible production line and a testing center to provide one-stop technical services from satellite development to pre-launch testing for commercial space enterprises.": "the_xiong_an_satellite_assembl_0b67e29a3159.mp3", "Section 301": "section_301_e1c537093cda.mp3", "The fast-moving Ebola outbreak in eastern Congo has topped 12,000 confirmed cases, government data showed on November 26, with violence forcing some responders to evacuate and hampering efforts to contain the disease.": "the_fast_moving_ebola_outbreak_162c7c334b7e.mp3", "The EU is entering winter with its lowest gas reserves on record, IEA Executive Director Fatih Birol warned, noting that gas prices have surged 140 percent since February, that about a third of Russian diesel deliveries have stopped coming after Ukrainian attacks on Russian refineries, and that governments should have taken necessary measures much earlier.": "the_eu_is_entering_winter_with_03fcb67fea4c.mp3", "US personal consumption expenditures prices rose 3.8 percent year on year in October, the highest since May 2023, with core PCE up 3.3 percent and above expectations, while the Commerce Department sharply revised third-quarter real GDP annualized growth up to 4.3 percent from 3.4 percent, reinforcing expectations of a Federal Reserve rate hike in December.": "us_personal_consumption_expend_6267c97e1e21.mp3", "India launched its homegrown Chariot-1 artificial intelligence foundation models on November 26, a milestone for the country's push to build sovereign AI capabilities and reduce dependence on foreign AI platforms.": "india_launched_its_homegrown_c_dc7f6f5886ba.mp3", "medical institutions": "medical_institutions_d96a993f422a.mp3", "strike": "strike_30851b2eb48e.mp3", "SSD": "ssd_34df20bab5e8.mp3", "China successfully launched the Yaogan-49 Group 01 satellites into preset orbit using a Long March-2D carrier rocket from the Xichang Satellite Launch Center at 5:38 p.m. Beijing time on November 26, marking another success for the country's remote sensing satellite program.": "china_successfully_launched_th_21332e0d4dba.mp3", "inflation": "inflation_3d3c439478e8.mp3", "chip": "chip_2f2ec1296695.mp3", "Saudi Arabia's Energy Ministry said a hostile aerial projectile struck the Jazan refinery of Saudi Aramco on November 26, killing a Nepalese worker, wounding several others and halting some operations at the 400,000-barrel-a-day plant, with the Saudi-led coalition blaming Yemen's Houthis and warning of a firm military response to attacks on civilian infrastructure.": "saudi_arabia_s_energy_ministry_3ebbbe65ba6b.mp3", "radar": "radar_50b7fe4da647.mp3", "wildfire": "wildfire_fcb05cf57434.mp3", "Aramco": "aramco_d834c3077ec0.mp3", "Australia's Bureau of Meteorology forecast that the country's overall summer temperatures will be above the long-term average, with some regions facing more extreme heatwave conditions, as the El Nino phenomenon strengthens and rainfall across much of the tropical north and parts of the southeast is expected to be below normal.": "australia_s_bureau_of_meteorol_1c21f66d7639.mp3", "Frida Kahlo": "frida_kahlo_f2bd1ae87418.mp3", "work permit": "work_permit_2938bf9f0ea7.mp3", "heatwave": "heatwave_a853c3220805.mp3", "communication network": "communication_network_be748e7a5fd2.mp3", "export": "export_b2507468f951.mp3", "Italy's Foreign Ministry confirmed on November 26 that two Italian technicians working for a subsidiary of German defence firm Rheinmetall were killed in an attack on a Kuwaiti military air-defence facility where they were maintaining radar antennas, with Deputy Prime Minister and Foreign Minister Antonio Tajani saying several drones from Iran struck the site.": "italy_s_foreign_ministry_confi_aa6bd1112a4e.mp3", "Egyptian authorities have detained a driver suspected of causing a fuel tanker to overturn on a major highway in Cairo, a crash that killed 31 people, the Associated Press reported on November 26.": "egyptian_authorities_have_deta_7a7fdd19c514.mp3", "London Underground": "london_underground_26b3d945597d.mp3", "Cairo": "cairo_b181c43993de.mp3", "London Underground drivers kicked off the first of eight days of winter strikes on November 26, disrupting tube services across the capital as the long-running pay dispute between transport unions and operators shows no sign of resolution.": "london_underground_drivers_kic_e51f87a17751.mp3", "decommissioning": "decommissioning_57516586f303.mp3", "Indian digital payments giant PhonePe has resumed talks with investment banks for its initial public offering, targeting a valuation of 12 to 14 billion US dollars, according to the November 26 India news roundup.": "indian_digital_payments_giant_a9d47ffa8509.mp3", "The South Korean government is seeking to expand its 10.76 trillion won securities market stabilization fund, with the Korea Development Bank surveying 25 financial institutions on their capacity for additional contributions, as authorities move to calm volatility in a market shaken by global AI-driven selling.": "the_south_korean_government_is_bc591e264711.mp3", "nuclear": "nuclear_3dc183cf4b0e.mp3", "clinical trial": "clinical_trial_905286703459.mp3", "state of emergency": "state_of_emergency_c5d7d8f9adbb.mp3", "The US Trade Representative's office released the results of its Section 301 investigation into so-called structural overcapacity, proposing new tariffs of 15 to 20 percent on 14 economies including the EU, Japan, South Korea, India and China, with targeted rates many of which would not exceed levels already agreed in existing trade deals and the new tariffs possibly taking effect only months later.": "the_us_trade_representative_s_d8acc8e55e01.mp3", "San Francisco is experiencing a new round of surging home prices and rents as the artificial intelligence industry boom widens the income gap in the city, with high-paying AI jobs driving up housing demand in key neighborhoods.": "san_francisco_is_experiencing_632defaf7afa.mp3", "A large explosion and fire at a major oil facility in Bangkok injured at least nine people on November 26 and briefly forced nearby residents to evacuate, according to the Associated Press.": "a_large_explosion_and_fire_at_39b1d2dd259f.mp3", "Central Bank": "central_bank_246559ad6397.mp3", "oil facility": "oil_facility_14fb4269827a.mp3", "budget": "budget_2f212049ce79.mp3", "Rheinmetall": "rheinmetall_818963f9b0c6.mp3", "green electricity": "green_electricity_c1af38815136.mp3", "fuel tanker": "fuel_tanker_f9f3a2d66d25.mp3", "Section 301 investigation": "section_301_investigation_ce850260faab.mp3", "The auction sale of Frida Kahlo's 1952 painting 'Congress of the Peoples for Peace' was postponed just hours before bidding started, with the withdrawal linked to the same ownership issues that surround the Gelman Collection, Mexican media reported on November 26.": "the_auction_sale_of_frida_kahl_107e6769091c.mp3", "counterfeit cigarettes": "counterfeit_cigarettes_003f26961a9b.mp3", "IBGE": "ibge_3898f1ceb6fd.mp3", "China released an implementation plan for building a new-generation communication network, accelerating advanced network infrastructure construction to support the digital economy, as the country also speeds up a special campaign to integrate artificial intelligence with manufacturing.": "china_released_an_implementati_a03c34a63215.mp3", "Bangkok": "bangkok_3d147c6ba113.mp3", "EDF": "edf_4768fa850648.mp3", "rocket": "rocket_fdfedc01c66e.mp3", "artificial intelligence": "artificial_intelligence_2dd0692ccbad.mp3", "ALS": "als_56265678ebdb.mp3", "Japan's core consumer price index rose 3.5 percent in October from a year earlier, the highest since September 2023, reinforcing market expectations that the Bank of Japan will raise interest rates at its December 18 policy meeting, with investors betting about a 70 percent probability of a hike.": "japan_s_core_consumer_price_in_748c6ff1b3fc.mp3", "investment": "investment_254bb13e0996.mp3", "commercial space": "commercial_space_ff53bf780399.mp3", "Iran's Islamic Revolutionary Guard Corps Navy said two tankers, including a very large crude carrier loaded with more than 2 million barrels of oil, hit sea mines and caught fire north of Oman's Khasab port in the Strait of Hormuz on November 26, as Brent crude climbed toward 96 dollars a barrel on escalating Middle East supply risks.": "iran_s_islamic_revolutionary_g_3be4a6bfcfd8.mp3", "agricultural subsidies": "agricultural_subsidies_ea4bb4641add.mp3", "Brazil's IPCA-15 consumer price index rose 0.22 percent through mid-November, easing from 0.32 percent in October and below the 0.34 percent expected by economists, statistics agency IBGE reported on November 26, with the 12-month inflation rate at 4.64 percent and early Black Friday discounts tempering prices despite food costs rising 1.51 percent.": "brazil_s_ipca_15_consumer_pric_bc2b273619ea.mp3", "One of Spain's islands has been placed under a level-two state of emergency due to a surge of irregular migration, according to CCTV's international news brief on November 26, as local authorities struggle to cope with the continued arrival of migrant boats.": "one_of_spain_s_islands_has_bee_fe725531a03c.mp3", "China's first inter-provincial and intra-provincial joint green electricity transaction was concluded at the Beijing Electricity Trading Center on November 26, allowing power users to purchase green power both inside and outside their province through a single declaration, covering 10 provinces and regions in northwest and east China.": "china_s_first_inter_provincial_0b416efbf91a.mp3", "The Shengle International Airport in Hohhot, Inner Mongolia, officially opened on November 26 as Inner Mongolia's first 4F-class international airport capable of handling 28 million passengers annually, while the former Baita airport closed the same day, further opening the region's northern aviation corridor.": "the_shengle_international_airp_c9422b3de6fd.mp3", "market stabilization fund": "market_stabilization_fund_65f1694ffcee.mp3", "orbital data center": "orbital_data_center_9324f92afec6.mp3", "Black Friday": "black_friday_66b693a22b2e.mp3", "Lamu Cultural Festival": "lamu_cultural_festival_1aa4dcbdda26.mp3", "GDP": "gdp_35c9f5040cfb.mp3", "Gelman Collection": "gelman_collection_b3279497bb1f.mp3", "PCE": "pce_6891a4ae8ff8.mp3", "avian influenza": "avian_influenza_63fd58aac3c0.mp3", "Michoacan": "michoacan_e2d545862d6e.mp3", "The US Federal Communications Commission has conditionally approved SpaceX's Starmind orbital data center constellation of up to 1 million satellites that would process data in orbit using satellite-mounted computing equipment to support high-compute workloads such as artificial intelligence, the first such approval by the FCC.": "the_us_federal_communications_1f59f99aa344.mp3", "international airport": "international_airport_06f64f24fbee.mp3", "digital payments": "digital_payments_13ce1dd61faa.mp3", "China's National Healthcare Security Administration launched a continuous medication management function on the national unified medical insurance information platform, helping insured patients conveniently check their medication and purchase records, with coverage extending to all designated medical institutions and pharmacies nationwide.": "china_s_national_healthcare_se_171d099d61e6.mp3", "China's Ministry of Commerce said on November 26 that it firmly opposes the United States' Section 301 investigation and proposed tariffs on China and other economies, calling the investigation a typical act of unilateralism that seriously damages the international economic order and violates World Trade Organization rules.": "china_s_ministry_of_commerce_s_962e9c603c77.mp3", "irregular migration": "irregular_migration_a0ac5f27fe0b.mp3", "Brazil's foreign direct investment inflows cooled to 9.10 billion US dollars in October while the current account deficit narrowed to 4.0 billion dollars, central bank balance-of-payments data released on November 26 showed.": "brazil_s_foreign_direct_invest_845ccf27f295.mp3", "Elon Musk's brain-computer interface company Neuralink announced it has received US Food and Drug Administration approval to launch the LINK pivotal clinical trial, the first such pivotal trial for an implantable brain-computer interface in the US, which will evaluate the system's safety and effectiveness for patients severely paralyzed by ALS.": "elon_musk_s_brain_computer_int_c0ed0ade6d46.mp3", "Leon Zoo": "leon_zoo_170db9824504.mp3", "Canada has shortened the work permit processing time for Indian applicants to nine weeks, while waiting times for Indian visitor visas have lengthened, according to a November 26 news roundup, as the two countries continue to repair diplomatic and economic ties.": "canada_has_shortened_the_work_21726e1fbcc2.mp3", "satellite": "satellite_53bb79002a8a.mp3", "An out-of-control wildfire on Tasmania's Flinders Island continues to spread and has damaged multiple homes, with emergency warnings remaining in place as thick smoke drifts southward and some residents already missing the safe window to evacuate.": "an_out_of_control_wildfire_on_7fef70169d31.mp3", "data center": "data_center_0a64f4595057.mp3", "The Leon Zoo in Guanajuato, Mexico, temporarily closed this week after an outbreak of avian influenza killed several birds, a wild cat and a spider monkey, while 15 workers developed flu-like symptoms, Mexican media reported on November 26.": "the_leon_zoo_in_guanajuato_me_df8c9ffdba2f.mp3", "France's state utility EDF expects to free up several billion euros after the government issued a new decree in mid-November lowering the coverage threshold for future nuclear facility decommissioning funds from 120 percent to 100 percent, allowing the operator to reallocate previously reserved dedicated assets.": "france_s_state_utility_edf_exp_621e22b263ce.mp3", "US artificial intelligence company Anthropic's planned 32 billion Australian dollar data center in Queensland has received federal environmental approval, set to become one of the largest projects of its kind in Australia, though the project also faces local opposition.": "us_artificial_intelligence_com_bb574e9a8f00.mp3", "Nvidia": "nvidia_2a21e2561359.mp3", "FCC": "fcc_a44b9f61b436.mp3", "Intelligence foundation models": "intelligence_foundation_models_6e5df46d0f69.mp3", "Data released on November 26 showed Canada's average weekly earnings growth slowed to 3.30 percent in September, signalling a gradual cooling of wage pressures in the Canadian labour market.": "data_released_on_november_26_s_0f7e45fe1d31.mp3", "European Union leaders failed to reach consensus after more than 12 hours of talks on the bloc's next seven-year budget and a new 49-billion-dollar loan for Ukraine at a special summit in Brussels on November 26, with German Chancellor Friedrich Merz saying leaders will try to hammer out a deal at a two-day summit starting December 17 and repeating that all 27 member states should contribute to aid for Ukraine.": "european_union_leaders_failed_cc63eb450aac.mp3", "drone": "drone_030e39a1278a.mp3", "Ebola": "ebola_4514edb8f3aa.mp3", "AI": "ai_0a40e3c91a3a.mp3", "Bank of Japan": "bank_of_japan_3350e812346c.mp3", "The 2026 Lamu Cultural Festival kicked off on November 26 in Kenya's Lamu Old Town, a UNESCO World Heritage Site, under stringent security measures including a public ban on carrying machetes and knives, with dhow sailing races, donkey races and Swahili cultural showcases expected to draw thousands of visitors over three days.": "the_2026_lamu_cultural_festiva_6e0f4d1d36d2.mp3", "memory chip": "memory_chip_1f1a67c9a202.mp3", "South Korea's memory giants are racing ahead in the storage supercycle, with Samsung Electronics and SK Hynix planning to mass produce and ship 8-layer HBM4 chips supplying Nvidia around the second quarter of 2027, helping drive a broad rally in Korean chip stocks on November 26.": "south_korea_s_memory_giants_ar_6708468891c6.mp3", "Britain's Ministry of Defence has sent letters to about 100,000 strategic reserve personnel asking them to prepare for possible wartime call-up, Defence Secretary John Healey said, the first such action by the UK since the end of the Cold War.": "britain_s_ministry_of_defence_b61831e7de28.mp3", "IEA": "iea_18fdbec513c8.mp3", "average weekly earnings": "average_weekly_earnings_90d1a0db02e2.mp3"};</script>
+<script>
+// ===== TTS 多音色控件 (本地 MP3, 文件名由 Python 注入) =====
+(function() {
+  var AUDIO_BASE = (window.location.pathname.includes('/archive/') ? '../' : './') + 'tts_speaker/' + window.__TTS_DATE__ + '/';
+  var currentIcon = null;
+  var currentTarget = null;
+  var currentAudio = null;
+  var audioPool = [];
+
+  // 当前设置 (速度通过 audio.playbackRate 实时控制, 不生成多份 MP3)
+  var settings = { accent: 'US', gender: 'female', speed: '1.0' };
+  function prefix() {
+    return settings.accent + '_' + settings.gender;
+  }
+
+  // 文件名由 Python 端生成, 直接查表 (避免 JS MD5 不匹配)
+  // 同一文本在所有 16 个组合下用相同文件名 (MP3 路径只差目录前缀)
+  var TTS_MAP = window.__TTS_MAP__ || {};
+
+  function getAudio() {
+    var a = audioPool.pop();
+    if (!a) {
+      a = new Audio();
+      a.preload = 'none';
+    }
+    return a;
+  }
+  function releaseAudio(a) {
+    a.pause();
+    a.removeAttribute('src');
+    a.load();
+    audioPool.push(a);
+  }
+  function clearHighlight() {
+    if (currentTarget) {
+      currentTarget.classList.remove('tts-highlight');
+      currentTarget = null;
+    }
+    if (currentIcon) {
+      currentIcon.classList.remove('playing');
+      currentIcon = null;
+    }
+  }
+  function stopAll() {
+    if (currentAudio) {
+      currentAudio.pause();
+      currentAudio.currentTime = 0;
+      currentAudio = null;
+    }
+    clearHighlight();
+  }
+
+  function speak(text, icon, target) {
+    if (currentIcon === icon && currentAudio && !currentAudio.paused) {
+      stopAll();
+      return;
+    }
+    stopAll();
+    if (!text) { console.warn('[TTS] No text'); return; }
+
+    var filename = TTS_MAP[text];
+    if (!filename) {
+      console.warn('[TTS] Text not in map:', text.substring(0, 50));
+      return;
+    }
+    var audioFile = prefix() + '/' + filename;
+
+    var audio = getAudio();
+    audio.src = AUDIO_BASE + audioFile;
+    audio.playbackRate = parseFloat(settings.speed);  // 速度实时控制, 不预生成多份
+    currentAudio = audio;
+
+    audio.onplay = function() {
+      if (icon) { icon.classList.add('playing'); currentIcon = icon; }
+      if (target) { target.classList.add('tts-highlight'); currentTarget = target; }
+    };
+    audio.onended = function() {
+      clearHighlight();
+      currentAudio = null;
+      releaseAudio(audio);
+    };
+    audio.onerror = function() {
+      console.error('[TTS] Audio load error:', audioFile);
+      clearHighlight();
+      currentAudio = null;
+      releaseAudio(audio);
+      if (icon) {
+        icon.textContent = '\u{274C}';
+        setTimeout(function() { icon.textContent = '\u{1F50A}'; }, 1500);
+      }
+    };
+
+    audio.play().catch(function(err) {
+      console.error('[TTS] Play failed:', err);
+      clearHighlight();
+      currentAudio = null;
+      releaseAudio(audio);
+    });
+  }
+
+  function normalizeText(text) {
+    return text.replace(/~([$]?[0-9])/g, 'about $1');
+  }
+
+  function makeIcon(cls) {
+    var icon = document.createElement('span');
+    icon.className = 'tts-icon ' + cls;
+    icon.textContent = '\u{1F50A}';
+    icon.title = '\u70B9\u51FB\u6717\u8BFB';
+    return icon;
+  }
+
+  function initTTS() {
+    document.querySelectorAll('.en-text').forEach(function(el) {
+      var text = el.textContent.trim();
+      text = normalizeText(text);
+      el.setAttribute('data-text', text);
+      var icon = makeIcon('tts-sentence');
+      icon.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        speak(el.getAttribute('data-text'), icon, el);
+      });
+      el.appendChild(icon);
+    });
+    document.querySelectorAll('.kw-en').forEach(function(el) {
+      var text = el.textContent.trim();
+      text = normalizeText(text);
+      el.setAttribute('data-text', text);
+      var icon = makeIcon('tts-kw');
+      icon.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        speak(el.getAttribute('data-text'), icon, el);
+      });
+      el.appendChild(icon);
+    });
+  }
+
+  // ===== 日期导航 =====
+  function buildDateNav() {
+    var dateNav = document.createElement('div');
+    dateNav.className = 'tts-panel-group';
+
+    var todayBtn = document.createElement('button');
+    todayBtn.className = 'tts-panel-btn';
+    todayBtn.textContent = '\uD83D\uDCC5 Today';
+    dateNav.appendChild(todayBtn);
+
+    var dateSelect = document.createElement('select');
+    dateSelect.className = 'tts-date-select';
+    dateSelect.style.marginLeft = '8px';
+    dateSelect.style.padding = '4px 8px';
+    dateSelect.style.borderRadius = '4px';
+    dateSelect.style.border = '1px solid #ccc';
+    dateSelect.style.fontSize = '12px';
+
+    var today = new Date().toISOString().slice(0, 10);
+    var currentDate = window.__TTS_DATE__ || today;
+
+    function getDateUrl(d) {
+      if (d === currentDate) {
+        return 'index.html';
+      }
+      return 'archive/' + d + '.html';
+    }
+
+    todayBtn.onclick = function() { window.location.href = 'index.html'; };
+
+    fetch('dates.json').then(function(res) {
+      if (!res.ok) throw new Error();
+      return res.json();
+    }).then(function(data) {
+      var dates = data.dates || [];
+      dates.sort(function(a, b) { return new Date(b) - new Date(a); });
+      dates.forEach(function(d) {
+        var opt = document.createElement('option');
+        opt.value = d;
+        opt.textContent = d;
+        opt.selected = (d === currentDate);
+        dateSelect.appendChild(opt);
+      });
+    }).catch(function() {
+      var opt = document.createElement('option');
+      opt.value = currentDate;
+      opt.textContent = currentDate;
+      dateSelect.appendChild(opt);
+    });
+
+    dateSelect.onchange = function() {
+      var selected = this.value;
+      window.location.href = getDateUrl(selected);
+    };
+
+    dateNav.appendChild(dateSelect);
+    return dateNav;
+  }
+
+  // ===== 控件面板 =====
+  function buildPanel() {
+    var panel = document.createElement('div');
+    panel.className = 'tts-panel';
+
+    panel.appendChild(buildDateNav());
+
+    var accentGroup = document.createElement('div');
+    accentGroup.className = 'tts-panel-group';
+    accentGroup.innerHTML = '<span class="tts-panel-label">Accent</span>';
+    ACCENTS.forEach(function(a) {
+      var btn = document.createElement('button');
+      btn.className = 'tts-panel-btn' + (a === settings.accent ? ' active' : '');
+      btn.textContent = a;
+      btn.dataset.accent = a;
+      accentGroup.appendChild(btn);
+    });
+    panel.appendChild(accentGroup);
+
+    var genderGroup = document.createElement('div');
+    genderGroup.className = 'tts-panel-group';
+    genderGroup.innerHTML = '<span class="tts-panel-label">Voice</span>';
+    GENDERS.forEach(function(g) {
+      var btn = document.createElement('button');
+      btn.className = 'tts-panel-btn' + (g === settings.gender ? ' active' : '');
+      btn.textContent = g === 'male' ? '\u2642 Male' : '\u2640 Female';
+      btn.dataset.gender = g;
+      genderGroup.appendChild(btn);
+    });
+    panel.appendChild(genderGroup);
+
+    var speedGroup = document.createElement('div');
+    speedGroup.className = 'tts-panel-group';
+    speedGroup.innerHTML = '<span class="tts-panel-label">Speed</span>';
+    SPEEDS.forEach(function(s) {
+      var btn = document.createElement('button');
+      btn.className = 'tts-panel-btn' + (s === settings.speed ? ' active' : '');
+      btn.textContent = s + 'x';
+      btn.dataset.speed = s;
+      speedGroup.appendChild(btn);
+    });
+    panel.appendChild(speedGroup);
+
+    return panel;
+  }
+
+  var ACCENTS = ['US', 'GB'];
+  var GENDERS = ['male', 'female'];
+  var SPEEDS = ['0.7', '0.8', '0.9', '1.0'];
+
+  function bindEvents() {
+    var panel = document.querySelector('.tts-panel');
+    if (!panel) return;
+    panel.addEventListener('click', function(e) {
+      var btn = e.target.closest('.tts-panel-btn');
+      if (!btn) return;
+      var changed = false;
+      if (btn.dataset.accent) {
+        if (settings.accent !== btn.dataset.accent) {
+          settings.accent = btn.dataset.accent;
+          changed = true;
+          panel.querySelectorAll('[data-accent]').forEach(function(b) {
+            b.classList.toggle('active', b.dataset.accent === settings.accent);
+          });
+        }
+      } else if (btn.dataset.gender) {
+        if (settings.gender !== btn.dataset.gender) {
+          settings.gender = btn.dataset.gender;
+          changed = true;
+          panel.querySelectorAll('[data-gender]').forEach(function(b) {
+            b.classList.toggle('active', b.dataset.gender === settings.gender);
+          });
+        }
+      } else if (btn.dataset.speed) {
+        if (settings.speed !== btn.dataset.speed) {
+          settings.speed = btn.dataset.speed;
+          changed = true;
+          panel.querySelectorAll('[data-speed]').forEach(function(b) {
+            b.classList.toggle('active', b.dataset.speed === settings.speed);
+          });
+        }
+      }
+      if (changed) {
+        stopAll();
+        console.log('[TTS] Switched to:', settings);
+      }
+    });
+  }
+
+  function init() {
+    var searchBox = document.querySelector('.search-box');
+    if (searchBox) {
+      searchBox.parentNode.insertBefore(buildPanel(), searchBox);
+    } else {
+      document.body.insertBefore(buildPanel(), document.body.firstChild);
+    }
+    initTTS();
+    bindEvents();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+  window.addEventListener('beforeunload', function() { stopAll(); });
+})();
+</script>
+<script>
+// ===== 用户进度跟踪 (纯 localStorage, 无后端) =====
+(function() {
+  var TODAY = window.__TTS_DATE__ || new Date().toISOString().slice(0, 10);
+  var READ_KEY = 'dn_' + TODAY + '_read';
+  var WORDS_KEY = 'dn_' + TODAY + '_words';
+
+  // ===== Storage helpers =====
+  function getJSON(key, def) {
+    try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : def; }
+    catch(e) { return def; }
+  }
+  function setJSON(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch(e) {}
+  }
+
+  // ===== 已读状态 =====
+  function getRead() { return getJSON(READ_KEY, []); }
+  function isRead(id) { return getRead().indexOf(id) !== -1; }
+  function toggleRead(id) {
+    var list = getRead();
+    var i = list.indexOf(id);
+    if (i !== -1) { list.splice(i, 1); }
+    else { list.push(id); }
+    setJSON(READ_KEY, list);
+    refreshAll();
+  }
+
+  // ===== 词汇状态 =====
+  // '': 未掌握 -> 'mastered': 已掌握 -> ''
+  function getWords() { return getJSON(WORDS_KEY, {}); }
+  function getWordStatus(en) { return getWords()[en] || ''; }
+  function cycleWord(en) {
+    var words = getWords();
+    if (words[en] === 'mastered') { delete words[en]; }
+    else { words[en] = 'mastered'; }
+    setJSON(WORDS_KEY, words);
+    refreshAll();
+  }
+
+  // ===== 累计统计 (遍历所有日期的 localStorage) =====
+  function parseDate(s) {
+    var p = s.split('-');
+    return new Date(parseInt(p[0]), parseInt(p[1]) - 1, parseInt(p[2]));
+  }
+  function calcStats() {
+    var totalNews = 0, totalWords = 0, activeDates = [];
+    for (var i = 0; i < localStorage.length; i++) {
+      var key = localStorage.key(i);
+      if (!key || key.indexOf('dn_') !== 0) continue;
+      if (key.indexOf('_read') !== -1) {
+        var reads = getJSON(key, []);
+        if (reads.length > 0) {
+          totalNews += reads.length;
+          activeDates.push(key.replace('dn_', '').replace('_read', ''));
+        }
+      } else if (key.indexOf('_words') !== -1) {
+        var words = getJSON(key, {});
+        for (var w in words) {
+          if (words[w] === 'mastered') totalWords++;
+        }
+      }
+    }
+    // Streak: 从最近活跃日往前数连续天数
+    activeDates.sort();
+    var streak = 0;
+    if (activeDates.length > 0) {
+      var now = new Date();
+      var todayStr = now.toISOString().slice(0, 10);
+      var yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+      var yStr = yesterday.toISOString().slice(0, 10);
+      var last = activeDates[activeDates.length - 1];
+      if (last === todayStr || last === yStr) {
+        streak = 1;
+        for (var j = activeDates.length - 2; j >= 0; j--) {
+          var d1 = parseDate(activeDates[j + 1]);
+          var d2 = parseDate(activeDates[j]);
+          var diff = Math.round((d1 - d2) / 86400000);
+          if (diff === 1) { streak++; }
+          else { break; }
+        }
+      }
+    }
+    return {
+      totalNews: totalNews,
+      totalWords: totalWords,
+      streak: streak,
+      activeDays: activeDates.length
+    };
+  }
+
+  // ===== UI 刷新 =====
+  function refreshAll() {
+    var read = getRead();
+    var words = getWords();
+    var mastered = 0;
+    for (var w in words) { if (words[w] === 'mastered') mastered++; }
+
+    var newsCards = document.querySelectorAll('.news-card');
+    var kwCards = document.querySelectorAll('.kw-card');
+    var newsTotal = newsCards.length;
+    var kwTotal = kwCards.length;
+
+    // 进度条
+    var fill = document.querySelector('.progress-fill');
+    var text = document.querySelector('.progress-text');
+    if (fill && text) {
+      var pct = newsTotal > 0 ? (read.length / newsTotal * 100) : 0;
+      fill.style.width = pct + '%';
+      text.textContent = '今日 ' + read.length + '/' + newsTotal + ' 篇  词汇 ' + mastered + '/' + kwTotal + ' 词';
+    }
+
+    // 统计面板数字
+    var stats = calcStats();
+    var el;
+    el = document.getElementById('sp-news'); if (el) el.textContent = stats.totalNews;
+    el = document.getElementById('sp-words'); if (el) el.textContent = stats.totalWords;
+    el = document.getElementById('sp-streak'); if (el) el.textContent = stats.streak;
+    el = document.getElementById('sp-days'); if (el) el.textContent = stats.activeDays;
+  }
+
+  // ===== 初始化 =====
+  function initProgress() {
+    // 1. 新闻卡片: 添加已读按钮
+    var newsCards = document.querySelectorAll('.news-card');
+    newsCards.forEach(function(card, i) {
+      var id = 'n' + i;
+      card.setAttribute('data-nid', id);
+
+      var btn = document.createElement('button');
+      btn.className = 'read-btn';
+      btn.innerHTML = '&#10003;';
+      btn.title = '标记已读';
+      if (isRead(id)) {
+        card.classList.add('read');
+        btn.classList.add('read');
+      }
+      btn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        e.preventDefault();
+        var nid = card.getAttribute('data-nid');
+        toggleRead(nid);
+        var nowRead = isRead(nid);
+        card.classList.toggle('read', nowRead);
+        btn.classList.toggle('read', nowRead);
+      });
+      card.appendChild(btn);
+    });
+
+    // 2. 关键词卡片: ✓ 按钮 (inline, 跟 TTS 图标并排)
+    var kwCards = document.querySelectorAll('.kw-card');
+    kwCards.forEach(function(card) {
+      var enEl = card.querySelector('.kw-en');
+      if (!enEl) return;
+      // 用 data-text 取干净文本 (TTS JS 已设置, 避免读到图标字符)
+      var en = enEl.getAttribute('data-text') || enEl.textContent.trim();
+
+      var status = getWordStatus(en);
+      if (status === 'mastered') card.classList.add('mastered');
+
+      // ✓ 按钮 — 跟在 TTS 图标后面, 与新闻卡片同款打钩风格
+      var kwBtn = document.createElement('button');
+      kwBtn.className = 'kw-status-btn';
+      if (status === 'mastered') kwBtn.classList.add('mastered');
+      kwBtn.innerHTML = status === 'mastered' ? '&#10003;' : '';
+      kwBtn.title = '标记已掌握';
+
+      function updateKwVisual() {
+        var ns = getWordStatus(en);
+        card.classList.toggle('mastered', ns === 'mastered');
+        kwBtn.classList.toggle('mastered', ns === 'mastered');
+        kwBtn.innerHTML = ns === 'mastered' ? '&#10003;' : '';
+      }
+
+      kwBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        e.preventDefault();
+        cycleWord(en);
+        updateKwVisual();
+      });
+      enEl.appendChild(kwBtn);
+    });
+
+    // 3. 进度条 (插入到 header 之后)
+    var header = document.querySelector('.header');
+    if (header) {
+      var bar = document.createElement('div');
+      bar.className = 'progress-bar';
+      bar.innerHTML = '<span class="progress-text">今日 0/0 篇  词汇 0/0 词</span>' +
+        '<div class="progress-track"><div class="progress-fill"></div></div>';
+      header.parentNode.insertBefore(bar, header.nextSibling);
+    }
+
+    // 4. 统计按钮 + 浮层面板
+    var statsBtn = document.createElement('button');
+    statsBtn.className = 'stats-btn';
+    statsBtn.textContent = '\u{1F4CA}';
+    statsBtn.title = '学习统计';
+    document.body.appendChild(statsBtn);
+
+    var overlay = document.createElement('div');
+    overlay.className = 'stats-overlay';
+    document.body.appendChild(overlay);
+
+    var panel = document.createElement('div');
+    panel.className = 'stats-panel';
+    panel.innerHTML =
+      '<h3>学习统计 <button class="stats-close">&times;</button></h3>' +
+      '<div class="stats-grid">' +
+        '<div class="stats-item"><div class="stats-num" id="sp-news">0</div><div class="stats-label">累计已读</div></div>' +
+        '<div class="stats-item"><div class="stats-num" id="sp-words">0</div><div class="stats-label">已掌握词</div></div>' +
+        '<div class="stats-item"><div class="stats-num" id="sp-streak">0</div><div class="stats-label">连续天数</div></div>' +
+        '<div class="stats-item"><div class="stats-num" id="sp-days">0</div><div class="stats-label">活跃天数</div></div>' +
+      '</div>' +
+      '<div class="stats-actions">' +
+        '<button class="sp-export">导出进度</button>' +
+        '<button class="sp-import">导入进度</button>' +
+        '<button class="sp-reset danger">重置今日</button>' +
+      '</div>';
+    document.body.appendChild(panel);
+
+    // 面板开关
+    statsBtn.addEventListener('click', function() {
+      overlay.classList.add('show');
+      panel.classList.add('show');
+      refreshAll();
+    });
+    function closePanel() {
+      overlay.classList.remove('show');
+      panel.classList.remove('show');
+    }
+    overlay.addEventListener('click', closePanel);
+    panel.querySelector('.stats-close').addEventListener('click', closePanel);
+
+    // 导出
+    panel.querySelector('.sp-export').addEventListener('click', function() {
+      var data = {};
+      for (var i = 0; i < localStorage.length; i++) {
+        var key = localStorage.key(i);
+        if (key && key.indexOf('dn_') === 0) {
+          data[key] = localStorage.getItem(key);
+        }
+      }
+      var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'daily-news-progress-' + TODAY + '.json';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    // 导入
+    panel.querySelector('.sp-import').addEventListener('click', function() {
+      var input = document.createElement('input');
+      input.type = 'file';
+      input.accept = '.json';
+      input.addEventListener('change', function(e) {
+        var file = e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function(ev) {
+          try {
+            var data = JSON.parse(ev.target.result);
+            var count = 0;
+            for (var key in data) {
+              if (key.indexOf('dn_') === 0) {
+                localStorage.setItem(key, data[key]);
+                count++;
+              }
+            }
+            alert('导入成功! (' + count + ' 条记录)\n页面将刷新。');
+            location.reload();
+          } catch(err) {
+            alert('导入失败: 文件格式错误');
+          }
+        };
+        reader.readAsText(file);
+      });
+      input.click();
+    });
+
+    // 重置今日
+    panel.querySelector('.sp-reset').addEventListener('click', function() {
+      if (confirm('确定要重置今日的进度吗?\n(已读和词汇状态将清空, 历史数据不受影响)')) {
+        localStorage.removeItem(READ_KEY);
+        localStorage.removeItem(WORDS_KEY);
+        location.reload();
+      }
+    });
+
+    // 初始渲染
+    refreshAll();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initProgress);
+  } else {
+    initProgress();
+  }
+})();
+</script>
+</body>
+</html>
